@@ -1,0 +1,56 @@
+# Local author identification
+personal.tex
+
+# Generated thesis output
+out/
+/main.pdf
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.bcf
+*.run.xml
+*.bbl
+*.blg
+*.toc
+*.out
+*.lof
+*.lot
+*.lol
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*-blx.bib
+_minted*/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Local editor configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local Cursor configuration
+.cursor/

@@ -1,0 +1,76 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Bachelor's & Master's Thesis Template             %%
+%% Copyleft by Artur M. Brodzki & Piotr Woźniak      %%
+%% Faculty of Electronics and Information Technology %%
+%% Warsaw University of Technology, 2019-2020        %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+    left=2.5cm,         % Sadly, generic margin parameter
+    right=2.5cm,        % doesnt't work, as it is
+    top=2.5cm,          % superseded by more specific
+    bottom=3cm,         % left...bottom parameters.
+    bindingoffset=6mm,  % Optional binding offset.
+    nohyphenation=false % You may turn off hyphenation, if don't like.
+]{eiti/eiti-thesis}
+
+\langeng
+\graphicspath{{img/}}             % Katalog z obrazkami.
+\addbibresource{bibliografia.bib} % Plik .bib z bibliografią
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+% Used only when a bibliography line would otherwise overflow.
+\AtBeginBibliography{\emergencystretch=8em}
+\DeclareRobustCommand{\bibbreak}{\penalty0 }
+
+\begin{document}
+
+%--------------------------------------
+% Strona tytułowa
+%--------------------------------------
+\MasterThesis % Dla pracy inżynierskiej mamy \EngineerThesis
+% The class prints "Institute of" before this argument.
+% "Institute of Computer Science" is the Institute's own English name.
+\instytut{Computer Science}
+\kierunek{Computer Science}
+\specjalnosc{Computer Science in Multimedia}
+\title{Evaluation of Multi-Agent Multimodal Large Language Models for Time Series Understanding and Analysis}
+\engtitle{Evaluation of Multi-Agent Multimodal Large Language Models for Time Series Understanding and Analysis}
+\InputIfFileExists{personal.tex}{}{\author{Author}\album{XXXXXX}}
+\promotor{dr inż. Piotr Andruszkiewicz}
+\date{\the\year}
+\maketitle
+\makeatletter
+\renewcommand{\@title}{Ocena wieloagentowych multimodalnych dużych modeli językowych w analizie i interpretacji szeregów czasowych}
+\makeatother
+\cleardoublepage
+\streszczenie
+% TODO
+\slowakluczowe szeregi czasowe, modele multimodalne, systemy wieloagentowe
+\newpage
+\abstract
+% TODO
+\keywords time series, multimodal models, multi-agent systems
+\cleardoublepage
+\pagestyle{plain}
+\makeauthorship
+\cleardoublepage
+\tableofcontents
+\pagestyle{headings}
+\cleardoublepage
+\input{tex/01-introduction}
+\cleardoublepage
+\input{tex/02-theoretical-background}
+\cleardoublepage
+\input{tex/03-related-work}
+\cleardoublepage
+\input{tex/04-proposed-system}
+\cleardoublepage
+\input{tex/05-experimental-methodology}
+\cleardoublepage
+\input{tex/06-results-and-discussion}
+\cleardoublepage
+\input{tex/07-conclusions}
+\cleardoublepage
+\printbibliography
+\end{document}
