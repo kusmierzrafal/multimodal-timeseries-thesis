@@ -1,2 +1,122 @@
 \section{Experimental Methodology}
-% TODO
+\label{sec:experimental-methodology}
+
+\subsection{Model Selection}
+\label{sec:model-selection}
+
+The planned experiments require multimodal models that can interpret numerical sequences and chart images, support controlled programmatic evaluation, and remain feasible under repeated inference. GPT-6 Luna and GPT-6.1 Terra are the preliminary choices for this comparison.
+
+\subsubsection{Selection Criteria}
+\label{sec:selection-criteria}
+
+A candidate model had to accept native text and image input, so that a time series could be supplied as a numerical sequence, a chart, or both. Numerical and general reasoning matter because many TSRBench items require comparison and inference over temporal values, and visual reasoning matters for axes, scales, trends, and local anomalies. The evaluation pipeline further requires structured output support, configurable reasoning effort, programmatic API access, and asynchronous batch inference. Cost and scalability matter because the planned comparison uses several strategies and repeated calls. Independently evaluated benchmark results are preferred to developer claims alone.
+
+Candidates were restricted to the OpenAI API so that authentication, request formatting, image encoding, structured-output conventions, and batch submission remain within one interface. This restriction limits generalizability: findings obtained with two OpenAI models cannot be assumed to transfer to models from other providers.
+
+\subsubsection{Reference Model}
+\label{sec:reference-model}
+
+The original TSRBench publication is the historical reference for this selection~\cite{yu2026tsrbench}. TSRBench contains 4{,}125 multimodal time series reasoning problems covering perception, reasoning, prediction, and decision-making~\cite{tsrbench2026repo,tsrbench2026website,tsrbench2026leaderboard}. Proprietary models were evaluated with textual input, visual input, or both.
+
+GPT-5 obtained 55.5\% overall accuracy with numerical input, 52.4\% with visual input, and 55.6\% with combined input. GPT-5 mini obtained 46.6\%, 46.0\%, and 46.9\% under the same conditions, and GPT-5 mini with high reasoning effort obtained 54.1\% with combined input~\cite{tsrbench2026leaderboard}. Combined GPT-5 input has the highest overall accuracy on that leaderboard, and GPT-5 was tested under the three input regimes relevant to this thesis.
+
+Combining representations produced only a small aggregate gain: 0.1 percentage points for GPT-5 relative to numerical input, and 0.3 percentage points for GPT-5 mini relative to the better single-modality score. These comparisons concern one model receiving both representations and do not show that specialized numerical and visual agents improve time series reasoning. The original authors likewise reported that the evaluated multimodal models did not effectively fuse the two representations~\cite{yu2026tsrbench}.
+
+GPT-5 remains a historical reference rather than an experimental candidate because its documented snapshot is shut down~\cite{openai2026gpt5}. Newer models with different capability and cost profiles motivate the question of whether a less expensive model, a more capable model, or a multi-agent configuration changes the relationship between accuracy and inference cost.
+
+\subsubsection{Comparative Benchmark Analysis}
+\label{sec:benchmark-analysis}
+
+General benchmarks provide only indirect evidence of suitability for time series reasoning. The Epoch Capabilities Index (ECI) combines many benchmark scores into one general-capability scale~\cite{epoch2026eci,ho2025rosetta}. GPQA Diamond measures graduate-level scientific reasoning on questions that remain difficult with unrestricted web access~\cite{rein2024gpqa,epoch2026gpqa}. FrontierMath Tier~4, version~2, measures research-level mathematics and is relevant because several TSRBench items require quantitative reasoning~\cite{glazer2024frontiermath,epoch2026frontiermath}. The Furniture Assembly Benchmark measures visual and spatial reasoning from photographs of partially assembled furniture and the corresponding manual~\cite{epoch2026furniture,ament2026furniture}.
+
+Table~\ref{tab:benchmark-comparison} reports ECI values in index points and accuracies in percent from Epoch's raw benchmark files, using the highest evaluated reasoning setting for each model~\cite{epoch2026benchmarking,epoch2026eci}. ECI values are given to one decimal place; the corresponding model pages round them to integers. GPT-6 Luna and GPT-6.1 Terra are marked in bold. A dash indicates that no Furniture Assembly result was available for GPT-5.
+
+\begin{table}[ht]
+\centering
+\caption{Independently reported capability results for OpenAI models considered during model selection. ECI is reported in index points. Other columns are accuracies in percent, rounded to one decimal place. Accessed 22 December 2026~\cite{epoch2026benchmarking,epoch2026eci}.}
+\label{tab:benchmark-comparison}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Model & ECI & GPQA & FrontierMath & Furniture \\
+ &  & Diamond & Tier 4 v2 & Assembly \\
+\hline
+GPT-5 & 150.0 & 86.2 & 22.0 & --- \\
+\textbf{GPT-6 Luna} & 156.8 & 90.5 & 56.1 & 44.2 \\
+GPT-6 Sol & 163.8 & 94.3 & 90.0 & 58.3 \\
+GPT-6.1 Sol & 168.0 & 95.4 & 100.0 & 80.0 \\
+\textbf{GPT-6.1 Terra} & 167.5 & 94.3 & 92.7 & 79.2 \\
+GPT-6 Astra & 169.4 & 95.8 & 97.6 & 80.0 \\
+GPT-6.2 Sol & 169.4 & 96.2 & 95.1 & 90.8 \\
+GPT-6.2 Astra & 171.1 & 96.8 & 100.0 & 89.2 \\
+GPT-6.3 Astra & 174.8 & 96.5 & 100.0 & 89.2 \\
+\hline
+\end{tabular}
+\end{table}
+
+ECI already incorporates GPQA Diamond, FrontierMath Tier~4, and the Furniture Assembly Benchmark, so it is not independent of those scores~\cite{epoch2026eci,ho2025rosetta}. Results may also depend on reasoning effort, tool access, benchmark version, and evaluation procedure. Several FrontierMath scores are tied at 100\%~\cite{epoch2026benchmarking}. The 0.5-point ECI gap between GPT-6.1 Sol and GPT-6.1 Terra may fall within Epoch's 90\% credible intervals, and no claim of statistical significance is made for Table~\ref{tab:benchmark-comparison}~\cite{epoch2026eci}. Strong mathematical or visual scores do not establish time series reasoning performance.
+
+GPT-6 Luna improves on GPT-5 in ECI, GPQA Diamond, and FrontierMath Tier~4, but remains below the Sol and Astra models. GPT-6.1 Terra is close to GPT-6.1 Sol on ECI, GPQA Diamond, and Furniture Assembly, and remains well above GPT-6 Luna on FrontierMath Tier~4 and Furniture Assembly. The highest ECI values belong to more expensive Astra models.
+
+\subsubsection{Computational Cost Analysis}
+\label{sec:cost-analysis}
+
+Inference cost is part of model selection because the planned comparison uses two models, several strategies, and repeated calls. A modest accuracy gain may be impractical if each question requires several calls to a high-priced model.
+
+Table~\ref{tab:api-pricing} reports Standard short-context API prices per million tokens, accessed on 22 December 2026. Short-context rates apply up to 272{,}000 input tokens and exclude cached-input discounts, cache-write charges, regional premiums, and Fast-mode multipliers. GPT-5 is included as the historical reference even though its documented snapshot is shut down~\cite{openai2026gpt5}.
+
+\begin{table}[ht]
+\centering
+\caption{Standard short-context OpenAI API prices in US dollars per million tokens, accessed 22 December 2026~\cite{openai2026pricing,openai2026gpt5,openai2026luna,openai2026sol,openai2026sol61,openai2026terra,openai2026astra,openai2026sol62,openai2026astra62,openai2026astra63}.}
+\label{tab:api-pricing}
+\small
+\begin{tabular}{@{}lrr@{}}
+\hline
+Model & Input & Output \\
+\hline
+GPT-5 & 1.25 & 10.00 \\
+\textbf{GPT-6 Luna} & 0.10 & 0.50 \\
+GPT-6 Sol & 2.00 & 10.00 \\
+GPT-6.1 Sol & 2.00 & 10.00 \\
+\textbf{GPT-6.1 Terra} & 1.00 & 5.00 \\
+GPT-6 Astra & 10.00 & 50.00 \\
+GPT-6.2 Sol & 2.00 & 10.00 \\
+GPT-6.2 Astra & 8.00 & 40.00 \\
+GPT-6.3 Astra & 8.00 & 40.00 \\
+\hline
+\end{tabular}
+\end{table}
+
+The cost of one model call is estimated as
+\begin{equation}
+\label{eq:call-cost}
+C_{m} = \frac{T_{\mathrm{in}} P_{\mathrm{in},m} + T_{\mathrm{out}} P_{\mathrm{out},m}}{10^{6}},
+\end{equation}
+where \(C_{m}\) is the estimated cost in US dollars for model \(m\), \(T_{\mathrm{in}}\) is the number of input tokens, including tokens attributed to visual input, \(T_{\mathrm{out}}\) is the number of billable output tokens, including reasoning tokens, \(P_{\mathrm{in},m}\) is the input price per million tokens, and \(P_{\mathrm{out},m}\) is the output price per million tokens. The estimated total experimental cost is
+\begin{equation}
+\label{eq:total-cost}
+C_{\mathrm{total}} = \sum_{m \in \mathcal{M}} \sum_{s \in \mathcal{S}} N_{s} K_{s} \bar{c}_{m,s},
+\end{equation}
+where \(\mathcal{M}\) and \(\mathcal{S}\) denote the selected models and strategies, \(N_{s}\) and \(K_{s}\) are the numbers of questions and calls per question under strategy \(s\), and \(\bar{c}_{m,s}\) is the average per-call cost of model \(m\) under strategy \(s\).
+
+The Batch API processes requests asynchronously and, for the models considered here, is priced at 50\% of the corresponding Standard rates~\cite{openai2026batch,openai2026luna,openai2026terra}. Sequentially dependent agent calls can still use batch pricing if they are submitted as consecutive batches, with each later batch prepared after the required previous responses become available. The proposed S4 and M1 strategies can be executed in three consecutive inference rounds. The main limitations of this procedure are longer end-to-end completion time and greater orchestration complexity.
+
+An illustrative full-benchmark scenario uses 4{,}125 questions, the two selected models, five strategies per model, and nine model calls per question per model. The nine calls are the aggregate across the five strategies. Each call is assumed to use 3{,}000 input tokens and 1{,}000 output tokens, with no caching discount. Equation~\eqref{eq:call-cost} then gives a Standard cost of USD~0.0008 per GPT-6 Luna call and USD~0.008 per GPT-6.1 Terra call. The full-scenario estimates are USD~29.70 for GPT-6 Luna and USD~297.00 for GPT-6.1 Terra at Standard rates, or USD~14.85 and USD~148.50 at Batch rates. The combined estimates are USD~326.70 and USD~163.35. These figures illustrate a full-benchmark scenario under the stated token assumptions. The actual sample size and token consumption will be established after the dataset audit and the pilot experiment.
+
+Figure~\ref{fig:cost-eci} relates the same cost assumption to ECI on a logarithmic cost axis. GPT-6 Luna occupies the low-cost end of the figure, whereas GPT-6.1 Terra lies between GPT-6 Luna and the more expensive Sol and Astra models, with an ECI close to that of GPT-6.1 Sol.
+
+\subsubsection{Selected Models}
+\label{sec:selected-models}
+
+The planned experiment will use GPT-6 Luna and GPT-6.1 Terra. Both models accept text and image input, support structured outputs, expose configurable reasoning effort, and are available through the OpenAI API with Batch processing~\cite{openai2026luna,openai2026terra}. GPT-6 Luna is the computationally economical choice, with reported scores above those of GPT-5 on ECI, GPQA Diamond, and FrontierMath Tier~4. GPT-6.1 Terra is the more capable of the two selected models on the reported reasoning and visual benchmarks, while remaining less expensive than the Sol and Astra models in Table~\ref{tab:api-pricing}.
+
+GPT-6 Luna has one tenth of the Standard input and output token prices of GPT-6.1 Terra. Under the simplifying assumption that individual inference calls consume equal numbers of input and output tokens, a three-call GPT-6 Luna multi-agent configuration would cost approximately 30\% of a single GPT-6.1 Terra inference. This relationship motivates investigating whether cooperation between specialized agents using a less expensive model can provide competitive predictive performance at lower cost. Actual token consumption and measured costs will be determined experimentally.
+
+The distinct capability and pricing profiles make it possible to examine whether multi-agent cooperation benefits the two models differently, whether specialized cooperation can compensate for lower underlying capability, whether a less expensive multi-agent configuration can remain competitive with a more expensive single-agent configuration, and how accuracy relates to inference cost. Each of the five experimental strategies will be evaluated independently with both selected models. Within a given configuration, the same underlying model will be used for every agent and every inference step. Both models will undergo a preliminary feasibility evaluation before the final experiment.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{model-cost-eci.pdf}
+\caption{Estimated Standard inference cost per 1{,}000 requests and Epoch Capabilities Index for the OpenAI models considered during model selection. Cost assumes 3{,}000 input tokens and 1{,}000 output tokens per request, using the prices in Table~\ref{tab:api-pricing}. Squares mark the two models retained for the planned experiment. Sources: Epoch AI and OpenAI, accessed 22 December 2026~\cite{epoch2026eci,openai2026pricing}.}
+\label{fig:cost-eci}
+\end{figure}

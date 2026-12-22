@@ -54,3 +54,8 @@ _minted*/
 
 # Local Cursor configuration
 .cursor/
+
+# Python
+__pycache__/
+*.pyc
+
