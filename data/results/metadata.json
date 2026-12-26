@@ -184,10 +184,10 @@
       "technical_failures": 0
     }
   ],
-  "export_git_commit": "f75525b572efe813380dda38c4c437fbc5e3c5ed",
+  "export_git_commit": "47e7d626ce377ecff778d97ead32c40962182f66",
   "export_schema_version": "baseline-export-v1",
   "export_working_tree_dirty": false,
-  "exported_at": "2026-12-26T18:55:33Z",
+  "exported_at": "2026-12-26T19:03:54Z",
   "files": [
     "metadata.json",
     "performance.csv",
