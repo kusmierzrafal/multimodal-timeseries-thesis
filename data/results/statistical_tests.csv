@@ -1,0 +1,4 @@
+comparison,configuration_a,configuration_b,common_observations,a_correct_b_incorrect,a_incorrect_b_correct,discordant_pairs,accuracy_difference_pp,exact_two_sided_p_value,holm_adjusted_p_value,assumption
+numerical_vs_visual,numerical,visual,4124,542,472,1014,1.6973811833171704,0.030195584051462904,0.09058675215438872,Exploratory exact two-sided McNemar test. The calculation treats paired observations as independent.
+numerical_vs_multimodal,numerical,multimodal,4124,391,375,766,0.3879728419010742,0.5878665395065357,0.5878665395065357,Exploratory exact two-sided McNemar test. The calculation treats paired observations as independent.
+visual_vs_multimodal,visual,multimodal,4124,411,465,876,-1.3094083414160962,0.07328041936632802,0.14656083873265605,Exploratory exact two-sided McNemar test. The calculation treats paired observations as independent.

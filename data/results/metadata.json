@@ -1,0 +1,287 @@
+{
+  "agreement_definition": "Numerical-Visual agreement uses the first character of the TSRBench-normalized predicted answer, matching the scoring rule. Answers outside the available choice labels remain in the paired set when the response was successfully parsed, and they are scored by the same first-character rule.",
+  "common_scored_observations": 4124,
+  "evaluation_scopes": {
+    "common": "Paired analyses use observations successfully scored in every selected baseline configuration.",
+    "configuration": "Each configuration is scored on its own successfully parsed answers. Coverage uses the original selected-observation count."
+  },
+  "excluded_observations": [
+    {
+      "observation_id": "numerical_reasoning:0166",
+      "reason": "Excluded from paired analysis because the observation was not successfully scored in every selected configuration: numerical=api_failure, visual=correct, multimodal=correct."
+    }
+  ],
+  "experiments": [
+    {
+      "benchmark_accuracy": 0.5463142580019399,
+      "configuration": "numerical",
+      "correct": 2253,
+      "coverage": 0.9997575757575757,
+      "created_at": "2026-12-26T10:26:03Z",
+      "dataset_fingerprint": "9eacbb30fa0c174515ab344e1bab4e4ca9fc4d55875609e79e97ec518b6200ff",
+      "evaluation_version": "tsrbench-safe-json-v1",
+      "experiment_git_commit": "710c8d2ac05d022ffddeee9ae756c9a0e6aef3fc",
+      "experiment_id": "20261226_102603_luna_numerical_0bb7738a",
+      "experiment_working_tree_dirty": false,
+      "first_result_at": "2026-12-26T10:26:04Z",
+      "incorrect": 1871,
+      "inference_parameters": {
+        "api": "chat.completions",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "tsrbench_answer",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "answer": {
+                  "description": "Final answer as a single letter",
+                  "type": "string"
+                },
+                "reasoning": {
+                  "description": "Step-by-step reasoning process",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reasoning",
+                "answer"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "input_preparation_version": "numerical-visual-multimodal-v2",
+      "invalid": 0,
+      "last_result_at": "2026-12-26T11:03:14Z",
+      "max_workers": 10,
+      "model_requested": "gpt-6-luna",
+      "model_returned": [
+        "gpt-6-luna"
+      ],
+      "reused_predictions": 61,
+      "scored": 4124,
+      "selected": 4125,
+      "status": "completed",
+      "strict_accuracy": 0.5463142580019399,
+      "technical_failures": 1
+    },
+    {
+      "benchmark_accuracy": 0.5294545454545454,
+      "configuration": "visual",
+      "correct": 2184,
+      "coverage": 1.0,
+      "created_at": "2026-12-26T11:12:18Z",
+      "dataset_fingerprint": "9eacbb30fa0c174515ab344e1bab4e4ca9fc4d55875609e79e97ec518b6200ff",
+      "evaluation_version": "tsrbench-safe-json-v1",
+      "experiment_git_commit": "710c8d2ac05d022ffddeee9ae756c9a0e6aef3fc",
+      "experiment_id": "20261226_111217_luna_visual_80279341",
+      "experiment_working_tree_dirty": false,
+      "first_result_at": "2026-12-26T11:12:18Z",
+      "incorrect": 1941,
+      "inference_parameters": {
+        "api": "chat.completions",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "tsrbench_answer",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "answer": {
+                  "description": "Final answer as a single letter",
+                  "type": "string"
+                },
+                "reasoning": {
+                  "description": "Step-by-step reasoning process",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reasoning",
+                "answer"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "input_preparation_version": "numerical-visual-multimodal-v2",
+      "invalid": 0,
+      "last_result_at": "2026-12-26T11:44:25Z",
+      "max_workers": 10,
+      "model_requested": "gpt-6-luna",
+      "model_returned": [
+        "gpt-6-luna"
+      ],
+      "reused_predictions": 61,
+      "scored": 4125,
+      "selected": 4125,
+      "status": "completed",
+      "strict_accuracy": 0.5294545454545454,
+      "technical_failures": 0
+    },
+    {
+      "benchmark_accuracy": 0.5425454545454546,
+      "configuration": "multimodal",
+      "correct": 2238,
+      "coverage": 1.0,
+      "created_at": "2026-12-26T11:48:42Z",
+      "dataset_fingerprint": "9eacbb30fa0c174515ab344e1bab4e4ca9fc4d55875609e79e97ec518b6200ff",
+      "evaluation_version": "tsrbench-safe-json-v1",
+      "experiment_git_commit": "710c8d2ac05d022ffddeee9ae756c9a0e6aef3fc",
+      "experiment_id": "20261226_114842_luna_multimodal_b2bbbc81",
+      "experiment_working_tree_dirty": false,
+      "first_result_at": "2026-12-26T11:48:43Z",
+      "incorrect": 1887,
+      "inference_parameters": {
+        "api": "chat.completions",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "tsrbench_answer",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "answer": {
+                  "description": "Final answer as a single letter",
+                  "type": "string"
+                },
+                "reasoning": {
+                  "description": "Step-by-step reasoning process",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reasoning",
+                "answer"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "input_preparation_version": "numerical-visual-multimodal-v2",
+      "invalid": 0,
+      "last_result_at": "2026-12-26T12:30:29Z",
+      "max_workers": 10,
+      "model_requested": "gpt-6-luna",
+      "model_returned": [
+        "gpt-6-luna"
+      ],
+      "reused_predictions": 61,
+      "scored": 4125,
+      "selected": 4125,
+      "status": "completed",
+      "strict_accuracy": 0.5425454545454546,
+      "technical_failures": 0
+    }
+  ],
+  "export_git_commit": "f75525b572efe813380dda38c4c437fbc5e3c5ed",
+  "export_schema_version": "baseline-export-v1",
+  "export_working_tree_dirty": false,
+  "exported_at": "2026-12-26T18:55:33Z",
+  "files": [
+    "metadata.json",
+    "performance.csv",
+    "complementarity.csv",
+    "correctness_patterns.csv",
+    "statistical_tests.csv",
+    "efficiency.csv",
+    "published_reference.csv"
+  ],
+  "oracle_definition": "Oracle values are theoretical upper bounds for a selector restricted to the available configuration predictions. They are not the accuracy of an executable decision system.",
+  "pricing": {
+    "model": "gpt-6-luna",
+    "note": "Estimated costs are recomputed from stored usage with the existing cost accounting. They are not invoices.",
+    "rates_usd_per_token": {
+      "cache_write": 1.25e-07,
+      "cached_input": 1e-08,
+      "input": 1.0000000000000001e-07,
+      "long_cache_write": 2.5e-07,
+      "long_cached_input": 2e-08,
+      "long_input": 2.0000000000000002e-07,
+      "long_output": 7.5e-07,
+      "output": 5e-07
+    },
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "verified_on": "2026-12-23"
+  },
+  "published_reference": {
+    "note": "Published scores are historical aggregate references, not matched individual predictions from this project.",
+    "perception_label_mapping": {
+      "AD": "Anolmaly Detection",
+      "NU": "Noise Understanding",
+      "PR": "Pattern Recognition",
+      "SA": "Similarity Analysis",
+      "table_2_fourth_perception_header": "CA"
+    },
+    "source": {
+      "arxiv": "https://arxiv.org/abs/2601.18744",
+      "notes": [
+        "Scores are percentages as published in Table 2.",
+        "GPT-5 default results use low reasoning effort according to the publication.",
+        "The original text-only TSRBench scripts subsample numerical sequences with [::4] or [::6]. This project preserves complete sequences.",
+        "The ICML Table 2 header labels the fourth perception column CA. The dataset category is Similarity Analysis, and the original evaluation code uses Similarity Analysis. This file stores that column as SA.",
+        "The public website leaderboard page did not expose extractable numeric cells during verification, so values were taken from the ICML PDF Table 2.",
+        "Published reference rows are not experimental results from this project."
+      ],
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yu26m/yu26m.pdf",
+      "publication": "Yu et al., TSRBench, ICML 2026, PMLR 306:150271-150302",
+      "publication_url": "https://proceedings.mlr.press/v306/yu26m.html",
+      "table": "Table 2",
+      "verified_on": "2026-12-23",
+      "website": "https://tsrbench.github.io/"
+    },
+    "units": "fraction between 0 and 1"
+  },
+  "reused_prediction_provenance": [
+    {
+      "configuration": "numerical",
+      "experiment_id": "20261226_102603_luna_numerical_0bb7738a",
+      "note": "Reused predictions are compatible historical results. They are not additional independent samples.",
+      "originating_experiment_ids": {
+        "20261223_200510_luna_numerical_5e00e5a5": 1,
+        "20261225_122301_luna_numerical_00b6495f": 60
+      },
+      "reused_predictions": 61
+    },
+    {
+      "configuration": "visual",
+      "experiment_id": "20261226_111217_luna_visual_80279341",
+      "note": "Reused predictions are compatible historical results. They are not additional independent samples.",
+      "originating_experiment_ids": {
+        "20261223_200427_luna_visual_099f4a57": 1,
+        "20261225_122621_luna_visual_8775da3e": 60
+      },
+      "reused_predictions": 61
+    },
+    {
+      "configuration": "multimodal",
+      "experiment_id": "20261226_114842_luna_multimodal_b2bbbc81",
+      "note": "Reused predictions are compatible historical results. They are not additional independent samples.",
+      "originating_experiment_ids": {
+        "20261223_195455_luna_multimodal_456389e0": 1,
+        "20261225_122725_luna_multimodal_e97742b2": 59,
+        "20261225_124117_luna_multimodal_ce43ea9b": 1
+      },
+      "reused_predictions": 61
+    }
+  ],
+  "statistical_tests": "Exact two-sided McNemar tests with Holm correction across the three overall pairwise comparisons. These tests are exploratory and assume independent paired observations.",
+  "units": {
+    "accuracy": "fraction between 0 and 1",
+    "cost": "USD, locally estimated from provider-reported usage",
+    "coverage": "fraction between 0 and 1",
+    "latency": "seconds",
+    "percentage_point_fields": "percentage points",
+    "tokens": "provider-reported token counts"
+  }
+}

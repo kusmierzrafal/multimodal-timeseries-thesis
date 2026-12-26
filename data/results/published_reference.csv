@@ -1,0 +1,4 @@
+source,label,model,configuration,modality,publication,table,verified_on,PR,NU,AD,SA,ER,CD,AR,TR,NR,DR,IR,TSF,EP,QualDM,QuantDM,Overall
+published_reference,Published GPT-5 Numerical,GPT-5,numerical,T,"Yu et al., TSRBench, ICML 2026, PMLR 306:150271-150302",Table 2,2026-12-23,0.757,0.621,0.612,0.69,0.423,0.553,0.853,0.688,0.722,0.5,0.62,0.378,0.797,0.319,0.32,0.555
+published_reference,Published GPT-5 Visual,GPT-5,visual,V,"Yu et al., TSRBench, ICML 2026, PMLR 306:150271-150302",Table 2,2026-12-23,0.836,0.724,0.698,0.735,0.346,0.37,0.813,0.681,0.64,0.48,0.57,0.388,0.719,0.269,0.3,0.524
+published_reference,Published GPT-5 Multimodal,GPT-5,multimodal,T+V,"Yu et al., TSRBench, ICML 2026, PMLR 306:150271-150302",Table 2,2026-12-23,0.849,0.724,0.612,0.708,0.389,0.503,0.933,0.688,0.72,0.44,0.58,0.378,0.781,0.319,0.343,0.556
