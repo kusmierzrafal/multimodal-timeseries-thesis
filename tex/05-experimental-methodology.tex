@@ -22,7 +22,7 @@ GPT-5 obtained 55.5\% overall accuracy with numerical input, 52.4\% with visual 
 
 Combining representations produced only a small aggregate gain: 0.1 percentage points for GPT-5 relative to numerical input, and 0.3 percentage points for GPT-5 mini relative to the better single-modality score. The original authors likewise reported that the evaluated multimodal models did not effectively fuse the two representations~\cite{yu2026tsrbench}.
 
-GPT-5 remains a historical reference rather than an experimental candidate because its documented snapshot is shut down~\cite{openai2026gpt5}. Newer models with different capability and cost profiles motivate the question of whether a less expensive model, a more capable model, or a multi-agent configuration changes the relationship between accuracy and inference cost.
+GPT-5 remains a historical published reference for the three input regimes. Newer models with different capability and cost profiles motivate the question of whether a less expensive model, a more capable model, or a multi-agent configuration changes the relationship between accuracy and inference cost.
 
 \subsubsection{Comparative Benchmark Analysis}
 \label{sec:benchmark-analysis}
@@ -63,7 +63,7 @@ Inference cost matters because the comparison uses several strategies and repeat
 
 \begin{center}
 \begin{minipage}{\textwidth}
-Table~\ref{tab:api-pricing} reports Standard short-context API prices accessed on 22 December 2026. Short-context rates apply up to 272{,}000 input tokens and exclude cached-input discounts, cache-write charges, regional premiums, and Fast-mode multipliers. GPT-5 is included as the historical reference even though its documented snapshot is shut down~\cite{openai2026gpt5}.
+Table~\ref{tab:api-pricing} reports Standard short-context API prices accessed on 22 December 2026. Short-context rates apply up to 272{,}000 input tokens and exclude cached-input discounts, cache-write charges, regional premiums, and Fast-mode multipliers. GPT-5 is included as the historical published reference.
 
 \centering
 \captionof{table}{Standard short-context OpenAI API prices in US dollars per million tokens, accessed 22 December 2026~\cite{openai2026pricing,openai2026gpt5,openai2026luna,openai2026sol,openai2026sol61,openai2026terra,openai2026astra,openai2026sol62,openai2026astra62,openai2026astra63}.}
@@ -96,11 +96,12 @@ where \(C_{m}\) is the estimated cost in US dollars for model \(m\), \(T_{\mathr
 
 An illustrative comparison uses 3{,}000 input tokens and 1{,}000 output tokens per call, with no caching discount. Equation~\eqref{eq:call-cost} then gives a Standard cost of USD~0.0008 per GPT-6 Luna call and USD~0.008 per GPT-6.1 Terra call. These figures compare unit prices under a common token assumption.
 
-\begin{center}
+\begin{figure}[ht]
+\centering
 \includegraphics[width=0.92\textwidth]{model-cost-eci.pdf}
-\captionof{figure}{Estimated Standard inference cost per 1{,}000 requests and Epoch Capabilities Index for the OpenAI models considered during model selection. Cost assumes 3{,}000 input tokens and 1{,}000 output tokens per request, using the prices in Table~\ref{tab:api-pricing}. The filled square marks GPT-6 Luna. The open diamond marks GPT-6.1 Terra. Sources: Epoch AI and OpenAI, accessed 22 December 2026~\cite{epoch2026eci,openai2026pricing}.}
+\caption{Estimated Standard inference cost per 1{,}000 requests and Epoch Capabilities Index for the OpenAI models considered during model selection. Cost assumes 3{,}000 input tokens and 1{,}000 output tokens per request, using the prices in Table~\ref{tab:api-pricing}. The filled square marks GPT-6 Luna. The open diamond marks GPT-6.1 Terra. Sources: Epoch AI and OpenAI, accessed 22 December 2026~\cite{epoch2026eci,openai2026pricing}.}
 \label{fig:cost-eci}
-\end{center}
+\end{figure}
 
 \subsubsection{Selected Models}
 \label{sec:selected-models}
@@ -109,7 +110,7 @@ GPT-6 Luna accepts text and image input, supports structured outputs, exposes co
 
 GPT-6.1 Terra is stronger than GPT-6 Luna on the reported reasoning and visual benchmarks, while remaining less expensive than the Sol and Astra models in Table~\ref{tab:api-pricing}~\cite{openai2026terra}. GPT-6 Luna has one tenth of the Standard input and output token prices of GPT-6.1 Terra. Under the simplifying assumption that individual inference calls consume equal numbers of input and output tokens, a three-call GPT-6 Luna multi-agent configuration would cost approximately 30\% of a single GPT-6.1 Terra inference. This relationship motivates a later comparison of cost and capability.
 
-The Numerical, Visual, and Multimodal baselines used one model so that differences among those configurations could be attributed to the input representation rather than to a change of model. Within each configuration, the same model alias was used for every inference step.
+The Numerical, Visual, and Multimodal baselines used one model so that model identity is controlled. The comparison still includes differences in the prepared input representations and prompt templates. Within each configuration, the same model alias was used for every inference step.
 
 \subsection{Benchmark and Dataset}
 \label{sec:benchmark-dataset}
@@ -173,7 +174,7 @@ Total &  & 4{,}125 \\
 \end{minipage}
 \end{center}
 
-The four categories are unequal in size. Reasoning is the largest category, and several individual tasks contain only 87 to 160 observations. Category and overall scores are therefore micro-averages over observations rather than unweighted averages of task scores. The complete benchmark was retained so that those aggregates remain comparable with the published task structure.
+The four categories are unequal in size. Reasoning is the largest category, and several individual tasks contain only 87 to 160 observations. Category and overall scores are therefore micro-averages over observations rather than unweighted averages of task scores. The complete released benchmark was retained so that dataset scope and observation weighting are preserved. Differences in numerical serialization, abductive alignment, and inference protocol limit direct numerical comparison with the published scores.
 
 \subsubsection{Observation Characteristics}
 \label{sec:observation-characteristics}
@@ -212,10 +213,9 @@ All 4{,}125 charts were generated once and stored as JPEG files. Visual and Mult
 
 Most prompt templates were retained. Table~\ref{tab:input-adaptations} summarizes the differences that change the information supplied to the model or the alignment of numerical and visual inputs. The first two rows are methodological changes. The remaining rows adapt the released dataset schema or retain configuration-specific prompt handling from the reference scripts.
 
-\begin{center}
-\begin{minipage}{\textwidth}
+\begin{table}[ht]
 \centering
-\captionof{table}{Differences between the reference scripts and the input preparation. The first two rows are methodological changes. The remaining rows adapt the released schema or retain original prompt handling.}
+\caption{Differences between the reference scripts and the input preparation. The first two rows are methodological changes. The remaining rows adapt the released schema or retain original prompt handling.}
 \label{tab:input-adaptations}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
@@ -229,8 +229,7 @@ Time channels & Charts omit selected time channels & Numerical inputs retain tho
 Perception placeholders & Visual and multimodal scripts leave placeholders unchanged & Numerical inputs fill the placeholders; Visual and Multimodal inputs do not \\
 \hline
 \end{tabular}
-\end{minipage}
-\end{center}
+\end{table}
 
 In abductive reasoning, the original numerical table concatenates the history and future timestamps and indexes the concatenated win-probability sequences by the same position~\cite{tsrbench2026repo}. Each future probability sequence contains one more sample than the corresponding future timestamp list. The original iteration therefore pairs the first future timestamp with the first post-critical probability sample, shifts the subsequent assignments, and omits the final probability sample. If an observation has no future timestamps, the original table contains only the history rows and omits the remaining post-critical sample. The revised table inserts an \emph{After critical event} row for the first post-critical pair. When future timestamps are present, each is aligned with the following probability sample; when they are absent, the boundary row remains the final row. Win probabilities in this table are written with three decimal places. The visual chart already plotted the complete probability sequences, so the change concerns the numerical table used by Numerical and Multimodal inputs.
 
@@ -250,3 +249,172 @@ The 12 dataset files were checked for completeness before chart generation and i
 A sample of 18 observations covering all 12 dataset tasks was rendered again with the original TSRBench chart functions and compared with the persisted images. All 18 sampled charts were byte-identical and pixel-identical to the reference renderings. This comparison is a representative check, not an exhaustive comparison of all 4{,}125 charts with the original renderer.
 
 Visual and Multimodal experiment records stored the same image hash for every one of the 4{,}125 observations, and those hashes matched the persisted JPEG files. Input preparation did not read the ground-truth answer, numerical ground-truth value, or related annotation fields.
+
+\subsection{Baseline Input Configurations}
+\label{sec:baseline-configurations}
+
+The baseline comparison evaluated three input configurations of the same model: Numerical, Visual, and Multimodal. Each configuration received the question and the answer choices. The configurations differed in whether the model also received the serialized numerical representation, the chart, or both. Table~\ref{tab:baseline-inputs} summarizes the intended input components.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Input components supplied to the three baseline configurations. Questions and choices may themselves contain numerical information.}
+\label{tab:baseline-inputs}
+\small
+\begin{tabular}{@{}lccc@{}}
+\hline
+Component & Numerical & Visual & Multimodal \\
+\hline
+Question & Yes & Yes & Yes \\
+Answer choices & Yes & Yes & Yes \\
+Serialized numerical series & Yes & No & Yes \\
+Chart image & No & Yes & Yes \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Numerical received the complete serialized sequences described in Section~\ref{sec:numerical-representation} and no chart. Visual received the persisted chart and no separate numerical series block. Multimodal received both the serialized sequences and the same persisted chart used by Visual. The comparison is therefore a comparison of prepared inputs, not of three unrelated prompts assembled independently of the original TSRBench templates.
+
+Visual input does not imply that the prompt contains no numerical information. Questions and answer choices may state sampling rates, physical constants, candidate values, or other quantities. In the worked example below, the question itself gives the sampling frequency and the P-wave and S-wave velocities. Those values remain available in every configuration.
+
+The configurations also retain the task-specific differences described in Section~\ref{sec:task-adaptations}. Because the original templates differ in wording and structure, the baseline comparison should not be interpreted as a perfectly isolated causal effect of input modality.
+
+\subsubsection{Worked Example}
+\label{sec:worked-example}
+
+Observation \path{numerical_reasoning:0000} illustrates how the same problem is represented in the three configurations. The released record contains one unnamed channel of 232 floating-point samples. The question is:
+
+\begin{quote}
+The following time series is a seismogram sampled at 20~Hz. Given P-wave velocity \(V_p=6.76\)~km/s and S-wave velocity \(V_s=3.93\)~km/s, estimate the epicenter distance (km) using the (S--P) arrival time difference.
+\end{quote}
+
+The answer choices are A.~17.6, B.~25.6, C.~35.5, and D.~40.2. The ground-truth answer is omitted here.
+
+Numerical preparation labels the unnamed channel \emph{Series 1} and inserts the complete two-decimal sequence into the prompt together with the question and choices. A shortened excerpt of that serialization is
+\begin{quote}
+\texttt{Series 1: 0.24,0.04,0.07,0.26,-0.06,\ldots}
+\end{quote}
+The excerpt is shortened for presentation only. The experiment used the complete prepared sequence.
+
+Visual preparation supplies the question, the choices, and the persisted chart in Figure~\ref{fig:numerical-reasoning-0000}. Because the record has no series name, the Visual prompt does not add a series-name sentence, and the chart uses the renderer fallback title \texttt{series\_0}. The Visual prompt contains no separate serialized series block.
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{tsrbench-numerical-reasoning-0000.jpg}
+\captionof{figure}{Persisted TSRBench chart for observation \texttt{numerical\_reasoning:0000}. The image is the JPEG used by the Visual and Multimodal configurations. Source: TSRBench, Yu et al., Apache License 2.0~\cite{yu2026tsrbench,tsrbench2026dataset}.}
+\label{fig:numerical-reasoning-0000}
+\end{center}
+
+Multimodal preparation supplies the question, the choices, the serialized sequence, and the same chart. Its text representation uses the bracketed form \texttt{Series 1: [0.24, 0.04, \ldots]}, which differs in punctuation from the Numerical serialization while preserving the same values and order. The three configurations therefore present one problem under three prepared inputs.
+
+\subsection{Experimental Protocol}
+\label{sec:experimental-protocol}
+
+The completed baseline experiments evaluated GPT-6 Luna on the complete benchmark of 4{,}125 observations in each configuration. The experiment identifiers are recorded in the exported metadata described in Section~\ref{sec:reproducibility}. Each run selected every released observation. No observation subset, training split, or held-out test split was introduced.
+
+Requests used the Standard Chat Completions API and the identifier \texttt{gpt-6-luna}. The same identifier was returned for every completed response. Reasoning effort was set to \texttt{low} in all three configurations. The original text and vision scripts default to low reasoning effort, and the publication reports default GPT-5 results at that setting~\cite{yu2026tsrbench,tsrbench2026repo}. Using the same setting for Multimodal keeps the three baseline configurations comparable. The alias is not a pinned snapshot.
+
+The request explicitly set the model, the prepared messages, the reasoning effort, and a strict JSON schema. The schema required two string fields: \texttt{reasoning}, described as a step-by-step reasoning process, and \texttt{answer}, described as a final answer as a single letter. Temperature, seed, maximum token count, and other generation parameters were not set and remained at provider defaults. The requested \texttt{reasoning} field is a model-produced explanation included in the structured response. It is not the provider's internal reasoning trace, which is not available for inspection.
+
+Inference used the prepared inputs from Section~\ref{sec:data-preparation}. Ground-truth answers and related annotation fields were withheld from those inputs and were used only after a response had been stored. Up to 10 requests were executed concurrently. Concurrency did not alter the prepared inputs or the scoring rules.
+
+Compatible previously generated predictions were reused at the application level to avoid duplicate inference expenditure. This reuse is distinct from provider-side prompt caching. In each configuration, 61 compatible historical predictions were reused. A historical prediction was eligible when the model, prepared inputs, and inference settings matched the current request. Reused records preserve the original predictions. They are compatible historical results, not independent replications.
+
+A technical failure is a request that did not yield a stored model response. Such observations remain in the selected set and reduce coverage. Invalid model responses are preserved; they are not repeated in order to obtain a more convenient answer. One Numerical request failed technically and produced no scored response. Visual and Multimodal scored every selected observation.
+
+\subsection{Evaluation Metrics}
+\label{sec:evaluation-metrics}
+
+Evaluation follows the original TSRBench multiple-choice convention, with JSON parsing used in place of the original \texttt{eval()} call~\cite{tsrbench2026repo}. Accuracy, coverage, paired comparisons, and efficiency measures are defined below.
+
+\subsubsection{Answer Extraction and Accuracy}
+\label{sec:answer-extraction}
+
+A stored response is parsed as JSON after optional Markdown fences are removed. A response is invalid if it is empty, is not valid JSON, is not an object, lacks an \texttt{answer} field, or stores a non-string answer. Invalid responses are not scored.
+
+If parsing succeeds, the predicted answer is normalized by removing commas, dollar signs, spaces, asterisks, and parentheses. An empty normalized string is scored as incorrect. Otherwise the first remaining character is compared with the ground-truth label without regard to case. A parsed answer whose first character is outside the available choice labels is still scored by this rule and is treated as incorrect when that character does not match the label. Technical failures are not parsed and are not scored.
+
+Let \(N_{\mathrm{selected}}\) be the number of selected observations, \(N_{\mathrm{scored}}\) the number of scored observations, and \(N_{\mathrm{correct}}\) the number of correct scored observations. Accuracy and coverage are
+\begin{equation}
+\label{eq:accuracy-coverage}
+A = \frac{N_{\mathrm{correct}}}{N_{\mathrm{scored}}}, \qquad
+C = \frac{N_{\mathrm{scored}}}{N_{\mathrm{selected}}}.
+\end{equation}
+Accuracy is therefore the proportion of correct predictions among successfully scored observations. Coverage is the proportion of selected observations that were successfully scored. Overall, category-level, and task-level scores use the same micro-average over observations. Perception tasks are identified by the observation category field, as described in Section~\ref{sec:task-taxonomy}.
+
+\subsubsection{Paired Comparisons}
+\label{sec:paired-comparisons}
+
+Each configuration can be scored on its own successfully parsed answers. Comparisons among configurations additionally require a common set of observations. Stable identity is required because the same task index must refer to the same released problem in every configuration. Observations are identified by task name and original index, for example \path{numerical_reasoning:0000}.
+
+Paired analyses use the intersection of observations successfully scored in Numerical, Visual, and Multimodal. The common evaluation scope contains 4{,}124 observations. Paired configuration accuracies, complementarity counts, Oracle values, and the Oracle gap are computed on this same population. One selected observation, \path{numerical_reasoning:0166}, is excluded because the Numerical request failed technically, while Visual and Multimodal scored that observation. Original coverage remains defined on the 4{,}125 selected observations and is not replaced by the paired-subset size.
+
+\subsubsection{Modality Complementarity}
+\label{sec:modality-complementarity}
+
+For each commonly scored observation \(i\), let \(Y_i^{(\mathrm{N})}\), \(Y_i^{(\mathrm{V})}\), and \(Y_i^{(\mathrm{M})}\) equal 1 when the Numerical, Visual, or Multimodal prediction is correct and 0 otherwise. These indicators support four complementary counts: both Numerical and Visual correct, only Numerical correct, only Visual correct, and neither correct.
+
+Numerical--Visual agreement is a different relation. Two predictions agree when the first character of the normalized predicted answer is the same, regardless of whether either prediction is correct. Two configurations can therefore agree on an incorrect label, or disagree while one of them is correct.
+
+The two-configuration Oracle accuracy is the proportion of commonly scored observations answered correctly by at least one of Numerical and Visual:
+\begin{equation}
+\label{eq:oracle-nv}
+A_{\mathrm{NV}}^{\mathrm{oracle}} = \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\!\left\{Y_i^{(\mathrm{N})}=1 \lor Y_i^{(\mathrm{V})}=1\right\},
+\end{equation}
+where \(n\) is the number of commonly scored observations. The three-configuration Oracle additionally credits a correct Multimodal prediction:
+\begin{equation}
+\label{eq:oracle-nvm}
+A_{\mathrm{NVM}}^{\mathrm{oracle}} = \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\!\left\{Y_i^{(\mathrm{N})}=1 \lor Y_i^{(\mathrm{V})}=1 \lor Y_i^{(\mathrm{M})}=1\right\}.
+\end{equation}
+The Oracle gap relative to Multimodal is expressed in percentage points:
+\begin{equation}
+\label{eq:oracle-gap}
+G_{\mathrm{NV}} = 100\left(A_{\mathrm{NV}}^{\mathrm{oracle}} - A^{(\mathrm{M})}\right),
+\end{equation}
+where \(A^{(\mathrm{M})}\) is Multimodal accuracy on the same common set of \(n\) observations.
+
+Oracle accuracy is a theoretical upper bound for an ideal selector restricted to the existing candidate predictions. It is not an implemented model, not a result guaranteed by a multi-agent system, and not a universal upper bound for architectures that can generate new answers. The two-configuration gap may be negative when Multimodal accuracy exceeds the Numerical--Visual Oracle.
+
+\subsubsection{Statistical Comparisons}
+\label{sec:statistical-comparisons}
+
+Overall pairwise comparisons use exact two-sided McNemar tests on the commonly scored observations~\cite{mcnemar1947note}. The three configurations produce paired correctness indicators for the same observations, so a test of independent proportions would ignore that pairing. McNemar's test uses only the discordant pairs: observations correct in the first configuration and incorrect in the second, and the reverse. Concordant pairs do not enter the test statistic.
+
+Because three overall pairwise tests are reported, the raw \(p\)-values are adjusted by Holm's procedure~\cite{holm1979simple}. The adjustment controls the family-wise error rate under the usual multiple-testing assumptions and is less conservative than a single Bonferroni correction. The tests treat observation pairs as independent of one another. That assumption is limited here: TSRBench items share tasks, domains, and construction procedures, so the pairs are not a simple random sample of unrelated problems. The comparisons are therefore interpreted as exploratory.
+
+\subsubsection{Computational Efficiency}
+\label{sec:computational-efficiency}
+
+Efficiency is reported from provider-reported usage. Input tokens include ordinary input, cached input, and cache-write tokens. Cached-input tokens reflect provider-side prompt caching and are distinct from the application-level reuse of stored predictions. Output tokens include reasoning tokens. Section~\ref{sec:cost-analysis} used Equation~\eqref{eq:call-cost} only as an illustrative unit-price comparison. Experimental cost accounting uses the same Standard GPT-6 Luna input and output prices and additionally distinguishes cached input and cache writes. Ordinary input tokens are billed at the ordinary input rate. Cached tokens are billed at the cached-input rate. Cache-write tokens are billed at the cache-write rate in place of the ordinary input rate, not as an extra surcharge. Reasoning tokens are already included in output tokens and are not billed a second time. If a request exceeds 272{,}000 input tokens, the corresponding long-context rates apply.
+
+Underlying expenditure attributes the stored usage of every completed prediction, including reused predictions, to the configuration. Incremental expenditure counts only fresh calls executed for that experiment. Latency summaries use fresh calls only. Locally estimated cost is computed from stored usage and the documented price table. It is not an invoice.
+
+\subsection{Reproducibility}
+\label{sec:reproducibility}
+
+Table~\ref{tab:reproducibility} records the version identifiers needed to interpret the baseline experiments. The dataset files were obtained from the TSRBench release on Hugging Face~\cite{tsrbench2026dataset}. The official TSRBench reference implementation, the inference revision, and the later export revision are listed separately. The export revision is not the revision that generated the predictions. The research implementation is available in the multimodal-timeseries-agents repository~\cite{kusmierz2026agents}. The exported aggregate artifacts, including the experiment identifiers and the complete inference and export revisions, are available in the thesis repository under \path{data/results}~\cite{kusmierz2026thesis}.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Version identifiers for the baseline experiments and the exported research files.}
+\label{tab:reproducibility}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\hline
+Item & Identifier \\
+\hline
+Dataset & \path{umd-zhou-lab/TSRBench} \\
+Dataset revision & {\ttfamily\footnotesize 96243abc\allowbreak beea227c\allowbreak c166c3e3\allowbreak c73738cb\allowbreak add4e559} \\
+Reference implementation & {\ttfamily\footnotesize 6b1b5ef0\allowbreak 3bd6a262\allowbreak 7cd6853d\allowbreak 2bce403b\allowbreak e745caf6} \\
+Inference implementation & {\ttfamily\footnotesize 710c8d2a\allowbreak c05d022f\allowbreak fddeee9a\allowbreak e756c9a0\allowbreak e6aef3fc} \\
+Result export & {\ttfamily\footnotesize 47e7d626\allowbreak ce377ecf\allowbreak f778d97e\allowbreak ad32c409\allowbreak 62182f66} \\
+Model identifier & \path{gpt-6-luna}, not a pinned snapshot \\
+Input preparation & \path{numerical-visual-multimodal-v2} \\
+Evaluation rules & \path{tsrbench-safe-json-v1} \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Each stored prediction includes an input fingerprint derived from the prepared prompt, the chart hash when an image is used, and the inference settings. Visual and Multimodal reused the persisted JPEG charts rather than regenerating images at inference time. The exported aggregate files record configuration-level scores, paired complementarity summaries, exploratory test results, efficiency totals, and provenance metadata. Those files are sufficient to inspect the reported aggregates. Reconstructing an individual prompt, response, or fingerprint requires the underlying prediction records. Reproducing a new GPT-6 Luna run additionally requires API access and cannot guarantee identical outputs, because the model alias is unpinned and hosted inference can vary across calls.
