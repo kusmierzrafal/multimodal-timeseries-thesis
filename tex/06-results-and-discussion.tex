@@ -1,2 +1,176 @@
 \section{Results and Discussion}
-% TODO
+\label{sec:results-discussion}
+
+This chapter reports the completed GPT-6 Luna baseline experiments. It compares Numerical, Visual, and Multimodal accuracy on TSRBench, examines how those scores vary by category and task, and places the observed results beside the published GPT-5 reference. It then analyzes modality complementarity and computational efficiency. The analysis uses the evaluation rules and observation scopes defined in Chapter~\ref{sec:experimental-methodology}.
+
+\subsection{Overall Baseline Performance}
+\label{sec:overall-baseline}
+
+Table~\ref{tab:overall-baseline} reports each configuration on its own scored observations. Accuracy is the proportion of correct predictions among scored observations. Coverage is the proportion of the 4{,}125 selected observations that were scored.
+
+\begin{table}[ht]
+\centering
+\caption{Overall GPT-6 Luna baseline results on each configuration's scored observations.}
+\label{tab:overall-baseline}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Configuration & Scored & Correct & Accuracy & Coverage \\
+\hline
+Numerical & 4{,}124 & 2{,}253 & 54.6\% & 99.98\% \\
+Visual & 4{,}125 & 2{,}184 & 52.9\% & 100.00\% \\
+Multimodal & 4{,}125 & 2{,}238 & 54.3\% & 100.00\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Numerical achieved the highest observed accuracy, 54.6\%, followed by Multimodal at 54.3\% and Visual at 52.9\%. Combining the numerical and visual representations therefore did not improve aggregate accuracy relative to Numerical input. Visual remained 1.7 percentage points below Numerical and 1.3 percentage points below Multimodal when each configuration is scored on its own observations.
+
+Direct comparisons use the common population of 4{,}124 observations scored in all three configurations. On that population the paired accuracies were 54.6\% for Numerical, 52.9\% for Visual, and 54.2\% for Multimodal. Numerical exceeded Visual by 1.7 percentage points and Multimodal by 0.4 percentage points. Multimodal exceeded Visual by 1.3 percentage points. The excluded observation is the Numerical technical failure already identified in Section~\ref{sec:paired-comparisons}.
+
+The exploratory exact two-sided McNemar tests used the same 4{,}124 paired observations. After Holm adjustment, the \(p\)-values were 0.091 for Numerical versus Visual, 0.588 for Numerical versus Multimodal, and 0.147 for Visual versus Multimodal. None of the overall pairwise differences reaches the conventional 0.05 significance threshold after correction. The absence of a corrected significant difference does not establish equivalence or identical model performance. As noted in Section~\ref{sec:statistical-comparisons}, the tests remain exploratory.
+
+\subsection{Category and Task-Level Analysis}
+\label{sec:category-task}
+
+Table~\ref{tab:task-accuracy} reports category and task accuracy on the common scored population. Category rows are observation-weighted micro-averages. The highest unrounded accuracy in each row is shown in bold. Causal Discovery is a genuine tie between Numerical and Multimodal.
+
+\begin{table}[ht]
+\centering
+\caption{Category and task accuracy on the 4{,}124 commonly scored observations. The highest accuracy in each row is shown in bold.}
+\label{tab:task-accuracy}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\hline
+Category & Task & \(n\) & Numerical & Visual & Multimodal \\
+\hline
+Perception & Pattern Recognition & 371 & \textbf{84.4\%} & 83.8\% & 83.3\% \\
+ & Noise Understanding & 87 & 70.1\% & 71.3\% & \textbf{73.6\%} \\
+ & Anomaly Detection & 129 & 66.7\% & 62.0\% & \textbf{69.8\%} \\
+ & Comparative Analysis & 113 & 70.8\% & 74.3\% & \textbf{78.8\%} \\
+ & Category total & 700 & 77.1\% & 76.7\% & \textbf{78.9\%} \\
+\hline
+Reasoning & Etiological Reasoning & 350 & \textbf{52.6\%} & 39.1\% & 47.7\% \\
+ & Causal Discovery & 300 & \textbf{51.7\%} & 46.7\% & \textbf{51.7\%} \\
+ & Abductive Reasoning & 150 & 86.0\% & 82.7\% & \textbf{88.7\%} \\
+ & Temporal Relation Reasoning & 160 & 54.4\% & \textbf{62.5\%} & 58.8\% \\
+ & Numerical Reasoning & 399 & 71.2\% & 73.7\% & \textbf{77.2\%} \\
+ & Deductive Reasoning & 250 & 39.2\% & \textbf{53.6\%} & 38.8\% \\
+ & Inductive Reasoning & 100 & \textbf{59.0\%} & 52.0\% & 48.0\% \\
+ & Category total & 1{,}709 & 58.3\% & 57.4\% & \textbf{58.6\%} \\
+\hline
+Prediction & Time Series Forecasting & 720 & \textbf{38.3\%} & 34.4\% & 33.8\% \\
+ & Event Prediction & 360 & \textbf{64.2\%} & 59.2\% & 62.8\% \\
+ & Category total & 1{,}080 & \textbf{46.9\%} & 42.7\% & 43.4\% \\
+\hline
+Decision-Making & Qualitative Decision-Making & 335 & \textbf{33.7\%} & 29.3\% & 30.4\% \\
+ & Quantitative Decision-Making & 300 & 32.3\% & 35.3\% & \textbf{37.3\%} \\
+ & Category total & 635 & 33.1\% & 32.1\% & \textbf{33.7\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+Perception was the strongest category for every configuration, with accuracies between 76.7\% and 78.9\%. Prediction and Decision-Making were substantially weaker. The preferred representation was not the same in every category. Multimodal accuracy was highest on Perception, Reasoning, and Decision-Making. Numerical accuracy was highest on Prediction, where it exceeded Visual by 4.3 percentage points and Multimodal by 3.5 percentage points.
+
+Multimodal therefore achieved the highest observed accuracy in three of the four categories, while Numerical remained highest overall. On the common scored set, Multimodal produced 12 more correct Perception predictions, 6 more correct Reasoning predictions, and 4 more correct Decision-Making predictions than Numerical, but 38 fewer correct Prediction predictions. The Prediction loss exceeds the combined gain of 22 correct predictions in the remaining categories and accounts for the overall difference of 16 correct predictions. Category leadership and overall leadership can therefore diverge because the categories are unequal in size and because the Prediction deficit is concentrated in a large subset of the benchmark.
+
+The same variation appears at task level. Numerical accuracy was highest on Pattern Recognition, Etiological Reasoning, Inductive Reasoning, Time Series Forecasting, Event Prediction, and Qualitative Decision-Making, and it tied Multimodal on Causal Discovery. Visual accuracy was highest on Temporal Relation Reasoning and Deductive Reasoning. The largest pairwise gaps were Deductive Reasoning, where Visual exceeded Numerical by 14.4 percentage points and Multimodal by 14.8 percentage points, and Etiological Reasoning, where Numerical exceeded Visual by 13.4 percentage points.
+
+Multimodal accuracy exceeded both alternatives on six tasks: Noise Understanding, Anomaly Detection, Comparative Analysis, Abductive Reasoning, Numerical Reasoning, and Quantitative Decision-Making. The largest of those gains relative to the better single representation was 4.4 percentage points on Comparative Analysis. Multimodal accuracy fell below both alternatives on Pattern Recognition, Deductive Reasoning, Inductive Reasoning, and Time Series Forecasting. On Inductive Reasoning it trailed Numerical by 11.0 percentage points.
+
+These task differences are observed associations, not identified mechanisms. Deductive Reasoning presents candidate sequences, and Temporal Relation Reasoning includes an explicit time channel, but the present scores do not show why Visual input was more successful on those tasks. Likewise, the Numerical advantage on Etiological Reasoning and Inductive Reasoning does not by itself establish that the decisive information was unavailable in the chart. The preferred representation varied by task, so the overall ranking conceals opposing task-level patterns.
+
+\subsection{Comparison with Published GPT-5 Results}
+\label{sec:published-gpt5}
+
+Table~\ref{tab:gpt5-comparison} compares the published GPT-5 accuracies from TSRBench Table~2 with the GPT-6 Luna configuration scores~\cite{yu2026tsrbench}. The Luna values are the individual configuration results from Table~\ref{tab:overall-baseline}. Differences are Luna minus GPT-5, computed from the unrounded Luna accuracies and the published one-decimal GPT-5 scores.
+
+\begin{table}[ht]
+\centering
+\caption{Published GPT-5 accuracy and observed GPT-6 Luna accuracy. Differences are reported in percentage points.}
+\label{tab:gpt5-comparison}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Configuration & GPT-5 & GPT-6 Luna & Difference \\
+\hline
+Numerical & 55.5\% & 54.6\% & \(-0.9\) \\
+Visual & 52.4\% & 52.9\% & \(+0.5\) \\
+Multimodal & 55.6\% & 54.3\% & \(-1.3\) \\
+\hline
+\end{tabular}
+\end{table}
+
+GPT-6 Luna achieved broadly similar observed accuracy. Numerical and Multimodal scores were 0.9 and 1.3 percentage points below the published GPT-5 values, while Visual accuracy was 0.5 percentage points higher. Combining representations did not produce a consistent improvement: published GPT-5 Multimodal accuracy was 0.1 percentage points above GPT-5 Numerical, whereas Luna Multimodal accuracy was 0.4 percentage points below Luna Numerical. In both models, Visual accuracy was the lowest of the three configurations.
+
+This historical comparison is descriptive. The Luna experiments retained complete numerical sequences, realigned the abductive numerical table, and used JSON parsing rather than the original \texttt{eval()} call. The publication does not identify the exact GPT-5 snapshot, and matched individual GPT-5 predictions are unavailable. The comparison therefore supports neither a significance test nor a claim of statistical equivalence.
+
+Aggregate accuracy does not show whether the configurations succeed on the same observations. The next analysis therefore examines modality complementarity.
+
+\subsection{Modality Complementarity}
+\label{sec:modality-complementarity-results}
+
+This section examines whether Numerical and Visual predictions succeed on the same observations. All counts use the common population of 4{,}124 scored observations defined in Section~\ref{sec:paired-comparisons}. Correctness overlap, predicted-answer agreement, Oracle accuracy, and the Oracle gap follow the definitions in Section~\ref{sec:modality-complementarity}.
+
+Figure~\ref{fig:correctness-overlap} reports the four mutually exclusive Numerical--Visual correctness groups. Both configurations were correct on 1{,}711 observations (41.5\%). Only Numerical was correct on 542 observations (13.1\%), and only Visual was correct on 472 observations (11.4\%). Neither configuration was correct on 1{,}399 observations (33.9\%). These groups describe correctness overlap. They are distinct from predicted-answer agreement, because two incorrect predictions may still share the same label.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{correctness-overlap.pdf}
+\caption{Numerical--Visual correctness overlap on the 4{,}124 commonly scored observations. Each cell reports a count and its percentage of that population. The groups are defined by correctness, not by predicted-answer agreement.}
+\label{fig:correctness-overlap}
+\end{figure}
+
+Numerical and Visual predictions agreed on 2{,}693 observations (65.3\%) and disagreed on 1{,}431 observations (34.7\%). Agreement does not guarantee correctness. The two configurations agreed and were both correct on 1{,}711 observations, and they agreed and were both incorrect on 982 observations. Among the disagreements, exactly one configuration was correct on 1{,}014 observations, and neither configuration was correct on 417 observations. Thus 70.9\% of disagreements contained at least one correct candidate answer.
+
+A decision-making agent restricted to selecting between the existing Numerical and Visual candidates could recover a correct answer only when at least one of those candidates is correct. On the 417 disagreements with no correct candidate, selection cannot produce a correct label. An agreement-based routing rule could also avoid invoking such an agent on the 65.3\% of paired observations where the two predictions already match. That figure is a potential reduction in decision-agent calls. It is not a demonstrated reduction in total system cost, and no such routing system has been implemented or evaluated here.
+
+The Numerical--Visual Oracle, defined in Equation~\eqref{eq:oracle-nv}, answered 2{,}725 of the 4{,}124 observations correctly (66.1\%). The three-configuration Oracle, defined in Equation~\eqref{eq:oracle-nvm}, answered 2{,}892 observations correctly (70.1\%). On the same paired population, Numerical, Visual, and Multimodal accuracies were 54.6\%, 52.9\%, and 54.2\%. The Numerical--Visual Oracle therefore exceeded Numerical accuracy by 11.4 percentage points, Visual accuracy by 13.1 percentage points, and Multimodal accuracy by 11.8 percentage points. The last difference is the Oracle gap in Equation~\eqref{eq:oracle-gap}.
+
+The three-configuration Oracle exceeded the Numerical--Visual Oracle by 167 observations. Those 167 observations were answered correctly only by Multimodal. All three configurations were incorrect on 1{,}232 observations. Oracle accuracy is a theoretical upper bound for an ideal selector restricted to the existing candidate predictions. It is not measured baseline performance, and it is not the accuracy of a future multi-agent system. A real decision agent cannot be assumed to identify the correct candidate perfectly.
+
+Task-level Oracle values show that complementarity is uneven. The Numerical--Visual Oracle gap relative to Multimodal was largest on Deductive Reasoning (32.4 percentage points) and Inductive Reasoning (22.0 percentage points). Causal Discovery and Qualitative Decision-Making also showed large gaps, of 17.3 and 16.7 percentage points. On Deductive Reasoning, Visual accuracy was 53.6\%, Multimodal accuracy was 38.8\%, and the Numerical--Visual Oracle reached 71.2\%. The gap is therefore large in part because Multimodal accuracy remained close to the weaker Numerical score.
+
+Complementarity was smaller on other tasks. The Oracle gap was 1.1 percentage points on Noise Understanding, 2.3 percentage points on Anomaly Detection, and 2.7 percentage points on Quantitative Decision-Making. Noise Understanding is also a case in which the three-configuration Oracle equaled the Numerical--Visual Oracle: Multimodal contributed no uniquely correct answer. Quantitative Decision-Making is different. Its Numerical--Visual Oracle was only 40.0\%, but the three-configuration Oracle reached 48.7\% because Multimodal uniquely solved 26 observations. Time Series Forecasting remained difficult even under Oracle scoring: neither Numerical nor Visual was correct on 372 of 720 observations, and the Numerical--Visual Oracle was 48.3\%. These task differences are observed associations. They do not identify why one representation succeeded where another failed.
+
+A restricted selector can be scored retrospectively on the observed baseline predictions. Assume that Numerical and Visual predictions are generated independently, that matching answers are accepted directly, and that a decision agent must choose one of the two existing candidates when the predictions differ. The agent cannot generate a third alternative, and every paired observation receives a final prediction. Let \(q\) be the proportion of correct selections among the 1{,}014 disagreements that contain exactly one correct candidate. The selector accuracy on this population is
+\begin{equation}
+\label{eq:selector-accuracy}
+A_{\mathrm{selector}}(q) = \frac{1{,}711 + 1{,}014 q}{4{,}124}.
+\end{equation}
+Numerical, the strongest individual baseline, answered 2{,}253 paired observations correctly. The selector exceeds that count only after at least \(2{,}253 - 1{,}711 + 1 = 543\) correct selections among the 1{,}014 resolvable disagreements, or approximately 53.55\%. This is a retrospective threshold derived from the observed baseline predictions. It applies only to the restricted candidate-selection architecture above. The decision agent does not know which disagreements contain a correct candidate. The threshold concerns numerical superiority over the observed baseline, not statistical significance, and it does not establish that a decision agent will achieve the required selection accuracy.
+
+\subsection{Computational Efficiency}
+\label{sec:computational-efficiency-results}
+
+Table~\ref{tab:efficiency} reports underlying token use, locally estimated cost, and fresh-call latency. Underlying cost attributes the stored usage of every completed prediction, including reused predictions, to the configuration. Incremental cost counts only fresh calls. Configuration comparisons below use underlying cost, as defined in Section~\ref{sec:computational-efficiency}. Cost per 1{,}000 completed predictions is the underlying estimated cost divided by the number of scored observations in that configuration and multiplied by 1{,}000.
+
+\begin{table}[ht]
+\centering
+\caption{Underlying GPT-6 Luna token use, estimated cost, and fresh-call latency. Costs are local estimates in US dollars. Latency is reported in seconds.}
+\label{tab:efficiency}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+Configuration & Input & Output & Cost & Cost/1{,}000 & Median & p95 \\
+ & tokens & tokens &  &  & latency & latency \\
+\hline
+Numerical & 30{,}584{,}584 & 1{,}840{,}714 & 4.717 & 1.144 & 4.15 & 10.95 \\
+Visual & 6{,}928{,}734 & 1{,}877{,}931 & 1.781 & 0.432 & 4.06 & 9.98 \\
+Multimodal & 37{,}889{,}791 & 1{,}902{,}281 & 5.668 & 1.374 & 4.53 & 12.07 \\
+\hline
+\end{tabular}
+\end{table}
+
+The underlying estimated costs were USD~4.717 for Numerical, USD~1.781 for Visual, and USD~5.668 for Multimodal. Incremental costs were lower, at USD~4.660, USD~1.753, and USD~5.601, because each configuration reused 61 compatible historical predictions. Visual input used 6.93 million input tokens, compared with 30.58 million for Numerical and 37.89 million for Multimodal. Output-token totals were similar across the three configurations.
+
+Visual inference reduced estimated expenditure by 62.2\% relative to Numerical inference, while paired accuracy decreased by 1.7 percentage points. Multimodal inference cost 20.2\% more than Numerical inference and remained 0.4 percentage points below Numerical accuracy on the common scored set.
+
+Median fresh-call latency was 4.15~s for Numerical, 4.06~s for Visual, and 4.53~s for Multimodal. The corresponding 95th percentiles were 10.95~s, 9.98~s, and 12.07~s. These values describe individual requests. They are not total concurrent execution times, and they are not throughput measurements. The experiments recorded a concurrency of 10 workers.
+
+\subsection{Summary of Baseline Findings}
+\label{sec:baseline-summary}
+
+The completed GPT-6 Luna baselines do not identify a single representation that achieved the highest accuracy on every task. Combined input did not improve overall accuracy relative to Numerical input. Numerical and Visual predictions nevertheless exhibit measurable complementarity: each configuration uniquely solved several hundred observations, and the Numerical--Visual Oracle exceeded every individual baseline. Visual inference reduced estimated expenditure by 62.2\% relative to Numerical inference, while paired accuracy decreased by 1.7 percentage points.
+
+These findings motivate further experimental investigation of candidate selection and independent modality processing. One conceptual design is to process the numerical and visual representations independently, accept the answer when the two predictions agree, and invoke a decision-making agent when they differ. The present results do not show that such an architecture would improve accuracy. They show only that the baseline predictions leave unused complementary information, and that agreement is frequent enough to make selective decision-making a testable design choice.
