@@ -13,17 +13,18 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-# model, ECI, standard cost per 1,000 requests (USD), selected
+# model, ECI, standard cost per 1,000 requests (USD), role
+# role: primary = completed baseline model; candidate = optional later model
 MODELS = [
-    ("GPT-5", 150.00, 13.75, False),
-    ("GPT-6 Luna", 156.81, 0.80, True),
-    ("GPT-6 Sol", 163.79, 16.00, False),
-    ("GPT-6.1 Sol", 168.02, 16.00, False),
-    ("GPT-6.1 Terra", 167.51, 8.00, True),
-    ("GPT-6 Astra", 169.43, 80.00, False),
-    ("GPT-6.2 Sol", 169.37, 16.00, False),
-    ("GPT-6.2 Astra", 171.07, 64.00, False),
-    ("GPT-6.3 Astra", 174.75, 64.00, False),
+    ("GPT-5", 150.00, 13.75, "other"),
+    ("GPT-6 Luna", 156.81, 0.80, "primary"),
+    ("GPT-6 Sol", 163.79, 16.00, "other"),
+    ("GPT-6.1 Sol", 168.02, 16.00, "other"),
+    ("GPT-6.1 Terra", 167.51, 8.00, "candidate"),
+    ("GPT-6 Astra", 169.43, 80.00, "other"),
+    ("GPT-6.2 Sol", 169.37, 16.00, "other"),
+    ("GPT-6.2 Astra", 171.07, 64.00, "other"),
+    ("GPT-6.3 Astra", 174.75, 64.00, "other"),
 ]
 
 # Short local offsets keep each label attached to its own point.
@@ -58,8 +59,8 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(6.6, 4.4))
 
-    for name, eci, cost, selected in MODELS:
-        if selected:
+    for name, eci, cost, role in MODELS:
+        if role == "primary":
             ax.scatter(
                 cost,
                 eci,
@@ -67,6 +68,17 @@ def main() -> None:
                 marker="s",
                 color="#1a1a1a",
                 edgecolors="#1a1a1a",
+                zorder=3,
+            )
+        elif role == "candidate":
+            ax.scatter(
+                cost,
+                eci,
+                s=46,
+                marker="D",
+                facecolors="white",
+                edgecolors="#1a1a1a",
+                linewidths=1.0,
                 zorder=3,
             )
         else:
@@ -87,7 +99,7 @@ def main() -> None:
             xytext=spec["xytext"],
             textcoords="offset points",
             fontsize=9,
-            fontweight="bold" if selected else "regular",
+            fontweight="bold" if role != "other" else "regular",
             color="#1a1a1a",
             ha=spec["ha"],
             va=spec["va"],

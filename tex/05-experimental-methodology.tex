@@ -4,23 +4,23 @@
 \subsection{Model Selection}
 \label{sec:model-selection}
 
-The planned experiments require multimodal models that can interpret numerical sequences and chart images, support controlled programmatic evaluation, and remain feasible under repeated inference. GPT-6 Luna and GPT-6.1 Terra are the preliminary choices for this comparison.
+The baseline comparison required a multimodal model that could interpret numerical sequences and chart images, support controlled programmatic evaluation, and remain feasible under repeated inference. GPT-6 Luna was selected for that comparison. GPT-6.1 Terra was considered because of its stronger reported general-benchmark profile.
 
 \subsubsection{Selection Criteria}
 \label{sec:selection-criteria}
 
-A candidate model had to accept native text and image input, so that a time series could be supplied as a numerical sequence, a chart, or both. Numerical and general reasoning matter because many TSRBench items require comparison and inference over temporal values, and visual reasoning matters for axes, scales, trends, and local anomalies. The evaluation pipeline further requires structured output support, configurable reasoning effort, programmatic API access, and asynchronous batch inference. Cost and scalability matter because the planned comparison uses several strategies and repeated calls. Independently evaluated benchmark results are preferred to developer claims alone.
+A candidate model had to accept native text and image input, so that a time series could be supplied as a numerical sequence, a chart, or both. Numerical and general reasoning matter because many TSRBench items require comparison and inference over temporal values, and visual reasoning matters for axes, scales, trends, and local anomalies. The evaluation pipeline further requires structured output support, configurable reasoning effort, and programmatic API access. Cost and scalability matter because the comparison uses several input configurations and repeated calls over thousands of observations. Independently evaluated benchmark results are preferred to developer claims alone.
 
-Candidates were restricted to the OpenAI API so that authentication, request formatting, image encoding, structured-output conventions, and batch submission remain within one interface. This restriction limits generalizability: findings obtained with two OpenAI models cannot be assumed to transfer to models from other providers.
+Candidates were restricted to the OpenAI API so that authentication, request formatting, image encoding, and structured-output conventions remain within one interface. This restriction limits generalizability: findings obtained with OpenAI models cannot be assumed to transfer to models from other providers.
 
 \subsubsection{Reference Model}
 \label{sec:reference-model}
 
-The original TSRBench publication is the historical reference for this selection~\cite{yu2026tsrbench}. TSRBench contains 4{,}125 multimodal time series reasoning problems covering perception, reasoning, prediction, and decision-making~\cite{tsrbench2026repo,tsrbench2026website,tsrbench2026leaderboard}. Proprietary models were evaluated with textual input, visual input, or both.
+The original TSRBench publication is the historical reference for this selection~\cite{yu2026tsrbench,tsrbench2026dataset}. Proprietary models were evaluated with textual input, visual input, or both.
 
-GPT-5 obtained 55.5\% overall accuracy with numerical input, 52.4\% with visual input, and 55.6\% with combined input. GPT-5 mini obtained 46.6\%, 46.0\%, and 46.9\% under the same conditions, and GPT-5 mini with high reasoning effort obtained 54.1\% with combined input~\cite{tsrbench2026leaderboard}. Combined GPT-5 input has the highest overall accuracy on that leaderboard, and GPT-5 was tested under the three input regimes relevant to this thesis.
+GPT-5 obtained 55.5\% overall accuracy with numerical input, 52.4\% with visual input, and 55.6\% with combined input. GPT-5 mini obtained 46.6\%, 46.0\%, and 46.9\% under the same conditions, and GPT-5 mini with high reasoning effort obtained 54.1\% with combined input~\cite{yu2026tsrbench}. GPT-5 was tested under the three input regimes used in the comparison.
 
-Combining representations produced only a small aggregate gain: 0.1 percentage points for GPT-5 relative to numerical input, and 0.3 percentage points for GPT-5 mini relative to the better single-modality score. These comparisons concern one model receiving both representations and do not show that specialized numerical and visual agents improve time series reasoning. The original authors likewise reported that the evaluated multimodal models did not effectively fuse the two representations~\cite{yu2026tsrbench}.
+Combining representations produced only a small aggregate gain: 0.1 percentage points for GPT-5 relative to numerical input, and 0.3 percentage points for GPT-5 mini relative to the better single-modality score. The original authors likewise reported that the evaluated multimodal models did not effectively fuse the two representations~\cite{yu2026tsrbench}.
 
 GPT-5 remains a historical reference rather than an experimental candidate because its documented snapshot is shut down~\cite{openai2026gpt5}. Newer models with different capability and cost profiles motivate the question of whether a less expensive model, a more capable model, or a multi-agent configuration changes the relationship between accuracy and inference cost.
 
@@ -29,7 +29,7 @@ GPT-5 remains a historical reference rather than an experimental candidate becau
 
 General benchmarks provide only indirect evidence of suitability for time series reasoning. The Epoch Capabilities Index (ECI) combines many benchmark scores into one general-capability scale~\cite{epoch2026eci,ho2025rosetta}. GPQA Diamond measures graduate-level scientific reasoning on questions that remain difficult with unrestricted web access~\cite{rein2024gpqa,epoch2026gpqa}. FrontierMath Tier~4, version~2, measures research-level mathematics and is relevant because several TSRBench items require quantitative reasoning~\cite{glazer2024frontiermath,epoch2026frontiermath}. The Furniture Assembly Benchmark measures visual and spatial reasoning from photographs of partially assembled furniture and the corresponding manual~\cite{epoch2026furniture,ament2026furniture}.
 
-Table~\ref{tab:benchmark-comparison} reports ECI values in index points and accuracies in percent from Epoch's raw benchmark files, using the highest evaluated reasoning setting for each model~\cite{epoch2026benchmarking,epoch2026eci}. ECI values are given to one decimal place; the corresponding model pages round them to integers. GPT-6 Luna and GPT-6.1 Terra are marked in bold. A dash indicates that no Furniture Assembly result was available for GPT-5.
+Table~\ref{tab:benchmark-comparison} uses Epoch's raw benchmark files and the highest evaluated reasoning setting for each model~\cite{epoch2026benchmarking,epoch2026eci}. The corresponding model pages round ECI values to integers. GPT-6 Luna and GPT-6.1 Terra are marked in bold. A dash indicates that no Furniture Assembly result was available for GPT-5.
 
 \begin{table}[ht]
 \centering
@@ -56,18 +56,17 @@ GPT-6.3 Astra & 174.8 & 96.5 & 100.0 & 89.2 \\
 
 ECI already incorporates GPQA Diamond, FrontierMath Tier~4, and the Furniture Assembly Benchmark, so it is not independent of those scores~\cite{epoch2026eci,ho2025rosetta}. Results may also depend on reasoning effort, tool access, benchmark version, and evaluation procedure. Several FrontierMath scores are tied at 100\%~\cite{epoch2026benchmarking}. The 0.5-point ECI gap between GPT-6.1 Sol and GPT-6.1 Terra may fall within Epoch's 90\% credible intervals, and no claim of statistical significance is made for Table~\ref{tab:benchmark-comparison}~\cite{epoch2026eci}. Strong mathematical or visual scores do not establish time series reasoning performance.
 
-GPT-6 Luna improves on GPT-5 in ECI, GPQA Diamond, and FrontierMath Tier~4, but remains below the Sol and Astra models. GPT-6.1 Terra is close to GPT-6.1 Sol on ECI, GPQA Diamond, and Furniture Assembly, and remains well above GPT-6 Luna on FrontierMath Tier~4 and Furniture Assembly. The highest ECI values belong to more expensive Astra models.
-
 \subsubsection{Computational Cost Analysis}
 \label{sec:cost-analysis}
 
-Inference cost is part of model selection because the planned comparison uses two models, several strategies, and repeated calls. A modest accuracy gain may be impractical if each question requires several calls to a high-priced model.
+Inference cost matters because the comparison uses several strategies and repeated calls.
 
-Table~\ref{tab:api-pricing} reports Standard short-context API prices per million tokens, accessed on 22 December 2026. Short-context rates apply up to 272{,}000 input tokens and exclude cached-input discounts, cache-write charges, regional premiums, and Fast-mode multipliers. GPT-5 is included as the historical reference even though its documented snapshot is shut down~\cite{openai2026gpt5}.
+\begin{center}
+\begin{minipage}{\textwidth}
+Table~\ref{tab:api-pricing} reports Standard short-context API prices accessed on 22 December 2026. Short-context rates apply up to 272{,}000 input tokens and exclude cached-input discounts, cache-write charges, regional premiums, and Fast-mode multipliers. GPT-5 is included as the historical reference even though its documented snapshot is shut down~\cite{openai2026gpt5}.
 
-\begin{table}[ht]
 \centering
-\caption{Standard short-context OpenAI API prices in US dollars per million tokens, accessed 22 December 2026~\cite{openai2026pricing,openai2026gpt5,openai2026luna,openai2026sol,openai2026sol61,openai2026terra,openai2026astra,openai2026sol62,openai2026astra62,openai2026astra63}.}
+\captionof{table}{Standard short-context OpenAI API prices in US dollars per million tokens, accessed 22 December 2026~\cite{openai2026pricing,openai2026gpt5,openai2026luna,openai2026sol,openai2026sol61,openai2026terra,openai2026astra,openai2026sol62,openai2026astra62,openai2026astra63}.}
 \label{tab:api-pricing}
 \small
 \begin{tabular}{@{}lrr@{}}
@@ -85,38 +84,169 @@ GPT-6.2 Astra & 8.00 & 40.00 \\
 GPT-6.3 Astra & 8.00 & 40.00 \\
 \hline
 \end{tabular}
-\end{table}
+\end{minipage}
+\end{center}
 
 The cost of one model call is estimated as
 \begin{equation}
 \label{eq:call-cost}
 C_{m} = \frac{T_{\mathrm{in}} P_{\mathrm{in},m} + T_{\mathrm{out}} P_{\mathrm{out},m}}{10^{6}},
 \end{equation}
-where \(C_{m}\) is the estimated cost in US dollars for model \(m\), \(T_{\mathrm{in}}\) is the number of input tokens, including tokens attributed to visual input, \(T_{\mathrm{out}}\) is the number of billable output tokens, including reasoning tokens, \(P_{\mathrm{in},m}\) is the input price per million tokens, and \(P_{\mathrm{out},m}\) is the output price per million tokens. The estimated total experimental cost is
-\begin{equation}
-\label{eq:total-cost}
-C_{\mathrm{total}} = \sum_{m \in \mathcal{M}} \sum_{s \in \mathcal{S}} N_{s} K_{s} \bar{c}_{m,s},
-\end{equation}
-where \(\mathcal{M}\) and \(\mathcal{S}\) denote the selected models and strategies, \(N_{s}\) and \(K_{s}\) are the numbers of questions and calls per question under strategy \(s\), and \(\bar{c}_{m,s}\) is the average per-call cost of model \(m\) under strategy \(s\).
+where \(C_{m}\) is the estimated cost in US dollars for model \(m\), \(T_{\mathrm{in}}\) is the number of input tokens, including tokens attributed to visual input, \(T_{\mathrm{out}}\) is the number of billable output tokens, including reasoning tokens, \(P_{\mathrm{in},m}\) is the input price per million tokens, and \(P_{\mathrm{out},m}\) is the output price per million tokens.
 
-The Batch API processes requests asynchronously and, for the models considered here, is priced at 50\% of the corresponding Standard rates~\cite{openai2026batch,openai2026luna,openai2026terra}. Sequentially dependent agent calls can still use batch pricing if they are submitted as consecutive batches, with each later batch prepared after the required previous responses become available. The proposed S4 and M1 strategies can be executed in three consecutive inference rounds. The main limitations of this procedure are longer end-to-end completion time and greater orchestration complexity.
+An illustrative comparison uses 3{,}000 input tokens and 1{,}000 output tokens per call, with no caching discount. Equation~\eqref{eq:call-cost} then gives a Standard cost of USD~0.0008 per GPT-6 Luna call and USD~0.008 per GPT-6.1 Terra call. These figures compare unit prices under a common token assumption.
 
-An illustrative full-benchmark scenario uses 4{,}125 questions, the two selected models, five strategies per model, and nine model calls per question per model. The nine calls are the aggregate across the five strategies. Each call is assumed to use 3{,}000 input tokens and 1{,}000 output tokens, with no caching discount. Equation~\eqref{eq:call-cost} then gives a Standard cost of USD~0.0008 per GPT-6 Luna call and USD~0.008 per GPT-6.1 Terra call. The full-scenario estimates are USD~29.70 for GPT-6 Luna and USD~297.00 for GPT-6.1 Terra at Standard rates, or USD~14.85 and USD~148.50 at Batch rates. The combined estimates are USD~326.70 and USD~163.35. These figures illustrate a full-benchmark scenario under the stated token assumptions. The actual sample size and token consumption will be established after the dataset audit and the pilot experiment.
-
-Figure~\ref{fig:cost-eci} relates the same cost assumption to ECI on a logarithmic cost axis. GPT-6 Luna occupies the low-cost end of the figure, whereas GPT-6.1 Terra lies between GPT-6 Luna and the more expensive Sol and Astra models, with an ECI close to that of GPT-6.1 Sol.
+\begin{center}
+\includegraphics[width=0.92\textwidth]{model-cost-eci.pdf}
+\captionof{figure}{Estimated Standard inference cost per 1{,}000 requests and Epoch Capabilities Index for the OpenAI models considered during model selection. Cost assumes 3{,}000 input tokens and 1{,}000 output tokens per request, using the prices in Table~\ref{tab:api-pricing}. The filled square marks GPT-6 Luna. The open diamond marks GPT-6.1 Terra. Sources: Epoch AI and OpenAI, accessed 22 December 2026~\cite{epoch2026eci,openai2026pricing}.}
+\label{fig:cost-eci}
+\end{center}
 
 \subsubsection{Selected Models}
 \label{sec:selected-models}
 
-The planned experiment will use GPT-6 Luna and GPT-6.1 Terra. Both models accept text and image input, support structured outputs, expose configurable reasoning effort, and are available through the OpenAI API with Batch processing~\cite{openai2026luna,openai2026terra}. GPT-6 Luna is the computationally economical choice, with reported scores above those of GPT-5 on ECI, GPQA Diamond, and FrontierMath Tier~4. GPT-6.1 Terra is the more capable of the two selected models on the reported reasoning and visual benchmarks, while remaining less expensive than the Sol and Astra models in Table~\ref{tab:api-pricing}.
+GPT-6 Luna accepts text and image input, supports structured outputs, exposes configurable reasoning effort, and is available through the OpenAI API~\cite{openai2026luna}. These properties support evaluation of one model under numerical, visual, and combined input representations. GPT-6 Luna is also the computationally economical choice among the compared models, with reported scores above those of GPT-5 on ECI, GPQA Diamond, and FrontierMath Tier~4. Those general-benchmark results supported the selection, but they do not establish performance on TSRBench.
 
-GPT-6 Luna has one tenth of the Standard input and output token prices of GPT-6.1 Terra. Under the simplifying assumption that individual inference calls consume equal numbers of input and output tokens, a three-call GPT-6 Luna multi-agent configuration would cost approximately 30\% of a single GPT-6.1 Terra inference. This relationship motivates investigating whether cooperation between specialized agents using a less expensive model can provide competitive predictive performance at lower cost. Actual token consumption and measured costs will be determined experimentally.
+GPT-6.1 Terra is stronger than GPT-6 Luna on the reported reasoning and visual benchmarks, while remaining less expensive than the Sol and Astra models in Table~\ref{tab:api-pricing}~\cite{openai2026terra}. GPT-6 Luna has one tenth of the Standard input and output token prices of GPT-6.1 Terra. Under the simplifying assumption that individual inference calls consume equal numbers of input and output tokens, a three-call GPT-6 Luna multi-agent configuration would cost approximately 30\% of a single GPT-6.1 Terra inference. This relationship motivates a later comparison of cost and capability.
 
-The distinct capability and pricing profiles make it possible to examine whether multi-agent cooperation benefits the two models differently, whether specialized cooperation can compensate for lower underlying capability, whether a less expensive multi-agent configuration can remain competitive with a more expensive single-agent configuration, and how accuracy relates to inference cost. Each of the five experimental strategies will be evaluated independently with both selected models. Within a given configuration, the same underlying model will be used for every agent and every inference step. Both models will undergo a preliminary feasibility evaluation before the final experiment.
+The Numerical, Visual, and Multimodal baselines used one model so that differences among those configurations could be attributed to the input representation rather than to a change of model. Within each configuration, the same model alias was used for every inference step.
 
-\begin{figure}[ht]
+\subsection{Benchmark and Dataset}
+\label{sec:benchmark-dataset}
+
+The experiments use TSRBench, a multimodal benchmark for time series understanding and reasoning with generalist models~\cite{yu2026tsrbench,tsrbench2026dataset}. The publication describes 4{,}125 problems drawn from 14 domains and organized into four capability dimensions: Perception, Reasoning, Prediction, and Decision-Making~\cite{yu2026tsrbench}. The same publication reports 15 tasks. That scope is suitable here because the benchmark asks models to interpret temporal patterns, reason over numerical values, read chart images, combine textual and visual inputs, and solve prediction and decision problems in one evaluation setting.
+
+TSRBench also supports alternative representations of the same observation. The publication evaluates proprietary models with textual time series, visualized time series, or both~\cite{yu2026tsrbench}. Numerical, Visual, and Multimodal configurations can therefore be applied to a common set of questions without changing the underlying task. Using the complete released benchmark avoids a manually chosen subset that could favor one representation or one capability dimension.
+
+The available observations were used for inference and evaluation. No model training or fine-tuning was performed. The released files do not define a separate training, validation, or held-out test split for this study, and the benchmark is therefore not treated as an independent test set reserved after architecture design.
+
+\subsubsection{Task Taxonomy}
+\label{sec:task-taxonomy}
+
+Perception evaluates whether a model can read temporal patterns. The publication describes four perception tasks: Pattern Recognition, Noise Understanding, Anomaly Detection, and Comparative Analysis~\cite{yu2026tsrbench}. In the released dataset, Comparative Analysis is labeled Similarity Analysis. This chapter uses the published scientific names.
+
+Reasoning evaluates inference that goes beyond surface pattern recognition. The seven reasoning tasks in the publication are Etiological Reasoning, Causal Discovery, Abductive Reasoning, Temporal Relation Reasoning, Numerical Reasoning, Deductive Reasoning, and Inductive Reasoning~\cite{yu2026tsrbench}. The released causal file is labeled Causal Reasoning. Prediction covers Time Series Forecasting and Event Prediction. Decision-Making covers Qualitative Decision-Making and Quantitative Decision-Making that depend on both the series and the accompanying context~\cite{yu2026tsrbench}.
+
+The released dataset stores these tasks in 12 JSONL files~\cite{tsrbench2026dataset,tsrbench2026repo}. Perception is stored as one file and is later divided into four reporting tasks by the observation category field. The remaining eleven tasks are stored separately. Evaluation therefore reports 15 tasks even though the local dataset comprises 12 physical files.
+
+\subsubsection{Dataset Composition}
+\label{sec:dataset-composition}
+
+Table~\ref{tab:dataset-composition} reports the composition of the released dataset. The counts were obtained from the 12 JSONL files and agree with the observation counts used for evaluation. The category totals are 700 for Perception, 1{,}710 for Reasoning, 1{,}080 for Prediction, and 635 for Decision-Making.
+
+\begin{center}
+\begin{minipage}{\textwidth}
 \centering
-\includegraphics[width=0.92\textwidth]{model-cost-eci.pdf}
-\caption{Estimated Standard inference cost per 1{,}000 requests and Epoch Capabilities Index for the OpenAI models considered during model selection. Cost assumes 3{,}000 input tokens and 1{,}000 output tokens per request, using the prices in Table~\ref{tab:api-pricing}. Squares mark the two models retained for the planned experiment. Sources: Epoch AI and OpenAI, accessed 22 December 2026~\cite{epoch2026eci,openai2026pricing}.}
-\label{fig:cost-eci}
-\end{figure}
+\captionof{table}{Composition of the TSRBench observations used in the baseline experiments. Task names follow the publication. The released files label Comparative Analysis as Similarity Analysis and Causal Discovery as Causal Reasoning.}
+\label{tab:dataset-composition}
+\small
+\begin{tabular}{@{}llr@{}}
+\hline
+Category & Task & Observations \\
+\hline
+Perception & Pattern Recognition & 371 \\
+ & Noise Understanding & 87 \\
+ & Anomaly Detection & 129 \\
+ & Comparative Analysis & 113 \\
+ & Category total & 700 \\
+\hline
+Reasoning & Etiological Reasoning & 350 \\
+ & Causal Discovery & 300 \\
+ & Abductive Reasoning & 150 \\
+ & Temporal Relation Reasoning & 160 \\
+ & Numerical Reasoning & 400 \\
+ & Deductive Reasoning & 250 \\
+ & Inductive Reasoning & 100 \\
+ & Category total & 1{,}710 \\
+\hline
+Prediction & Time Series Forecasting & 720 \\
+ & Event Prediction & 360 \\
+ & Category total & 1{,}080 \\
+\hline
+Decision-Making & Qualitative Decision-Making & 335 \\
+ & Quantitative Decision-Making & 300 \\
+ & Category total & 635 \\
+\hline
+Total &  & 4{,}125 \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+
+The four categories are unequal in size. Reasoning is the largest category, and several individual tasks contain only 87 to 160 observations. Category and overall scores are therefore micro-averages over observations rather than unweighted averages of task scores. The complete benchmark was retained so that those aggregates remain comparable with the published task structure.
+
+\subsubsection{Observation Characteristics}
+\label{sec:observation-characteristics}
+
+The observations are heterogeneous. In the released files, 1{,}170 observations contain one channel and 2{,}955 contain between 2 and 12 channels. Outside abductive reasoning, individual channel lengths range from 20 to 1{,}024 samples. Abductive items store separate history and future sequences whose lengths vary with the game context. Questions are domain-specific: a numerical-reasoning item may ask for an epicentral distance from a seismogram, whereas an etiological-reasoning item may ask for the class of a stellar light curve. Most tasks present multiple-choice options. Perception items embed those options in the question text, causal-discovery options are adjacency matrices, and deductive-reasoning options repeat candidate sequences.
+
+The publication attributes the benchmark to 14 domains~\cite{yu2026tsrbench}. The released domain metadata are incomplete and inconsistent with that published count, so the 14-domain statement is retained as a claim of the publication.
+
+Contextual information also varies. Some questions provide physical constants or event descriptions, while others rely mainly on the series itself. Abductive-reasoning items combine basketball event narratives with win-probability sequences. Forecasting items provide four numerical channels but only one explicit series name. These differences affect the information available to a model and motivate the task-specific preparation described in Section~\ref{sec:data-preparation}.
+
+\subsection{Data Preparation}
+\label{sec:data-preparation}
+
+Each observation was converted into the inputs required by the Numerical, Visual, and Multimodal configurations. The preparation follows the original TSRBench prompt structure and chart renderer wherever the released scripts provide a defined procedure~\cite{tsrbench2026repo}. Two methodological changes were introduced: complete numerical sequences were retained, and the abductive numerical table was realigned. Additional adaptations were required by the released dataset schema. Ground-truth answer fields were not used when constructing model inputs.
+
+\subsubsection{Numerical Representation}
+\label{sec:numerical-representation}
+
+Numerical preparation serializes each available channel as text while preserving temporal order. For ordinary tasks, floating-point values are written with two digits after the decimal point, and non-floating values are written in their original textual form. Abductive win probabilities are written separately with three decimal places. Channels are labeled with the released series names when those names are present. If a name is missing, the preparation uses the fallback labels \emph{Series 1}, \emph{Series 2}, and so on, so that every channel remains in the prompt. Sequence completeness and numerical precision are distinct choices: every sample was kept, while the original rounding conventions were retained.
+
+The public GPT text-only reference script does not serialize every sample. When the first value of the first channel is a floating-point number, that script keeps every fourth sample; otherwise it keeps every sixth sample~\cite{tsrbench2026repo}. The open-source text script in the same repository does not apply that stride. The publication itself does not state that every reported experiment used the strided GPT serialization. The stride was disabled so that Numerical inputs would not introduce an additional downsampling difference relative to Visual and Multimodal inputs. Complete sequences increase token consumption and limit direct numerical comparison with any historical result that used the strided script.
+
+Perception questions contain \texttt{<ts><ts/>} placeholders. Numerical preparation replaces those placeholders with the complete serialized sequences. Other ordinary tasks append named series to the question and then fill the same placeholders. Abductive reasoning uses a separate win-probability table, described in Section~\ref{sec:task-adaptations}.
+
+\subsubsection{Visual Representation}
+\label{sec:visual-representation}
+
+Visual preparation converts each observation into a line chart with the original TSRBench rendering procedure~\cite{tsrbench2026repo,yu2026tsrbench}. A univariate series is drawn as a single blue line. A multivariate observation is drawn as a vertical stack of subplots, one channel per subplot. Univariate charts use the series name as a title when a name is available; multivariate charts use the available names as y-axis labels. Charts are saved as JPEG images at 100~DPI, matching the 100~PPI resolution selected in the publication and used by the reference renderer~\cite{yu2026tsrbench}.
+
+The renderer applies two task-specific filters. Temporal-relation charts omit a channel named \emph{Time Stamps}, and etiological-reasoning charts omit a channel named \emph{Time}. If no series names are supplied, the renderer uses fallback labels of the form \texttt{series\_0}. Abductive-reasoning charts plot both teams' win probabilities, mark the critical moment, and distinguish history from future. Plotting a complete sequence does not imply that every numerical value remains visually recoverable after rasterization.
+
+All 4{,}125 charts were generated once and stored as JPEG files. Visual and Multimodal inference reused those persisted bytes, so both configurations received the same image for a given observation. Visual prompts list the original series names when that field is present. They do not invent fallback names for unnamed channels.
+
+\subsubsection{Task-Specific Adaptations}
+\label{sec:task-adaptations}
+
+Most prompt templates were retained. Table~\ref{tab:input-adaptations} summarizes the differences that change the information supplied to the model or the alignment of numerical and visual inputs. The first two rows are methodological changes. The remaining rows adapt the released dataset schema or retain configuration-specific prompt handling from the reference scripts.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Differences between the reference scripts and the input preparation. The first two rows are methodological changes. The remaining rows adapt the released schema or retain original prompt handling.}
+\label{tab:input-adaptations}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\hline
+Topic & Reference behavior & Thesis preparation \\
+\hline
+Numerical sequences & GPT text-only script keeps every fourth or sixth sample & Complete sequences are serialized \\
+Abductive table & First future time is paired with the first future sample; the last sample is omitted & A boundary row keeps the first future sample; later times use the next sample \\
+Forecasting names & One released name for four channels & All four channels are kept; unnamed channels receive fallback labels \\
+Time channels & Charts omit selected time channels & Numerical inputs retain those channels \\
+Perception placeholders & Visual and multimodal scripts leave placeholders unchanged & Numerical inputs fill the placeholders; Visual and Multimodal inputs do not \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+
+In abductive reasoning, the original numerical table concatenates the history and future timestamps and indexes the concatenated win-probability sequences by the same position~\cite{tsrbench2026repo}. Each future probability sequence contains one more sample than the corresponding future timestamp list. The original iteration therefore pairs the first future timestamp with the first post-critical probability sample, shifts the subsequent assignments, and omits the final probability sample. If an observation has no future timestamps, the original table contains only the history rows and omits the remaining post-critical sample. The revised table inserts an \emph{After critical event} row for the first post-critical pair. When future timestamps are present, each is aligned with the following probability sample; when they are absent, the boundary row remains the final row. Win probabilities in this table are written with three decimal places. The visual chart already plotted the complete probability sequences, so the change concerns the numerical table used by Numerical and Multimodal inputs.
+
+Time series forecasting records contain four channels and one explicit series name. The public GPT text-only script constructs one placeholder for each released series name and then iterates over every channel, so a record with one name and four channels does not yield a complete textual serialization. Numerical and Multimodal preparation keep all four channels and label the unnamed channels with the \emph{Series \(N\)} fallback. Visual preparation lists only the original name in the prompt. The chart renderer likewise labels only the names that are present, and otherwise uses its own fallback labels.
+
+Temporal-relation and etiological-reasoning charts omit the time-related channels identified by the original renderer. The numerical representation still includes those channels, so Numerical and Multimodal inputs retain the timestamps that the corresponding charts do not plot.
+
+Perception questions already contain the answer options and the series placeholders. Numerical preparation fills the placeholders and does not add a separate options block. Visual and Multimodal preparation follow the original scripts: they leave the placeholders in the question text and read options from a \texttt{choices} field that perception records do not provide. The three configurations therefore do not receive identical placeholder handling.
+
+Two further formatting details follow the original scripts. Causal-discovery options are adjacency matrices and are inserted as their Python string representations. Options for deductive reasoning repeat candidate sequences already present in the observation and are likewise inserted in full.
+
+\subsubsection{Input Integrity and Validation}
+\label{sec:input-validation}
+
+The 12 dataset files were checked for completeness before chart generation and inference, and the observation counts matched Table~\ref{tab:dataset-composition}. All 4{,}125 expected JPEG charts were present, and each file decoded as a valid JPEG image.
+
+A sample of 18 observations covering all 12 dataset tasks was rendered again with the original TSRBench chart functions and compared with the persisted images. All 18 sampled charts were byte-identical and pixel-identical to the reference renderings. This comparison is a representative check, not an exhaustive comparison of all 4{,}125 charts with the original renderer.
+
+Visual and Multimodal experiment records stored the same image hash for every one of the 4{,}125 observations, and those hashes matched the persisted JPEG files. Input preparation did not read the ground-truth answer, numerical ground-truth value, or related annotation fields.
